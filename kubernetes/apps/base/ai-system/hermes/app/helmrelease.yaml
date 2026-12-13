@@ -60,7 +60,7 @@ spec:
               # renovate: datasource=npm depName=@anthropic-ai/claude-code
               CLAUDE_CODE_VERSION: 2.1.341
               # renovate: datasource=github-releases depName=cli/cli
-              GH_VERSION: 2.105.0
+              GH_VERSION: 2.106.1
             securityContext:
               runAsUser: 1000
               runAsGroup: 1000
