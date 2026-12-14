@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: gatekeeper
-      version: 3.23.1
+      version: 3.24.0
       sourceRef:
         kind: HelmRepository
         name: gatekeeper-charts
