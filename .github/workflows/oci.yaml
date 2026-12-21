@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Flux CLI
-        uses: fluxcd/flux2/action@6aedc27d4ce7a3966234b8b9be194245ce41103f # main
+        uses: fluxcd/flux2/action@9cc17d9339616a8589e1e97108466bbd5dfacfd1 # main
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
