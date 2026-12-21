@@ -21,9 +21,19 @@
   // that etcd shares (WAL fsync p99 3ms -> 80-500ms), the apiserver timed out, and
   // eight operators lost leader election and restarted. Fewer PRs in flight means the
   // rollouts spread across hourly Renovate runs instead of arriving as one wave.
-  prConcurrentLimit: 5,
+  //
+  // Renovate counts every open PR against the limit, including majors, which are never automerged. In December
+  // 2026 four held majors plus one manual-review PR filled all 5 slots and no PR was opened for a week (35 updates
+  // queued, radarr and sonarr among them). Majors therefore get the lower limit: one is only opened while fewer
+  // than 5 PRs exist, so at least 5 of the 10 slots are always left for minor/patch/digest updates.
+  prConcurrentLimit: 10,
   prHourlyLimit: 3,
   packageRules: [
+    {
+      description: "Majors may only take the first 5 PR slots, so held majors cannot block routine updates",
+      matchUpdateTypes: ["major"],
+      prConcurrentLimit: 5,
+    },
     {
       description: "Hold patch/minor updates for 3 days to squash chain bumps into a single PR",
       matchUpdateTypes: ["patch", "minor"],
