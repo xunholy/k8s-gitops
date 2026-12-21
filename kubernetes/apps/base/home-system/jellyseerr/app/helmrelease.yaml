@@ -19,8 +19,11 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/fallenbagel/jellyseerr
-              tag: 2.7.3@sha256:4538137bc5af902dece165f2bf73776d9cf4eafb6dd714670724af8f3eb77764
+              # Jellyseerr was renamed Seerr; fallenbagel/jellyseerr ends at 2.7.3. The first start on this image
+              # migrates /app/config in place and 2.7.3 cannot read it afterwards: to go back, restore the
+              # jellyseerr-ceph VolSync snapshot as well as reverting this tag.
+              repository: ghcr.io/seerr-team/seerr
+              tag: v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
             env:
               TZ: ${CLUSTER_TIMEZONE}
               LOG_LEVEL: "info"
@@ -41,6 +44,17 @@ spec:
                   timeoutSeconds: 5
                   failureThreshold: 3
               readiness: *probes
+              # Gives the first-start database migration up to 5 minutes before liveness applies.
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/status
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 30
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
