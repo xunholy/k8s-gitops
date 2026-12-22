@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/unpoller/unpoller
-              tag: v5.13.4@sha256:2abc24700b0ebb8460655c640d39c5f5a6028f373f4a37f4a84a69a1db77a366
+              tag: v5.13.5@sha256:d2c4a434869de0b41d0073c94446de2ee3af18de11d3129add388e719db19878
             probes:
               liveness: &probes
                 enabled: true
