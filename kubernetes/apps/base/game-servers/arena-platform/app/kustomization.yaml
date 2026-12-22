@@ -7,3 +7,4 @@ resources:
   - pvc-data.yaml
   - externalsecret-ghcr.yaml
   - helmrelease.yaml
+  - httproute.yaml

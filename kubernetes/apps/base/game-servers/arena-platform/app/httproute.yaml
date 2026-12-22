@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/gateway.networking.k8s.io/httproute_v1.json
+# Public through the Cloudflare tunnel. The DNS record is a DNSEndpoint next to the tunnel, because
+# external-dns would point a route at external.${CLUSTER_DOMAIN}, which is in another zone.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: arena-platform
+  namespace: game-servers
+spec:
+  parentRefs:
+    - name: envoy-external
+      namespace: network-system
+      sectionName: https
+  hostnames:
+    - sketchrivals.env0.ai
+  rules:
+    # Prometheus scrapes the pod directly; the numbers are not for the internet.
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /metrics
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: arena-platform
+          port: 80

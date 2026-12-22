@@ -3,6 +3,7 @@ provider:
   name: cloudflare
 domainFilters:
   - "${CLUSTER_DOMAIN}"
+  - env0.ai
 env:
   - name: CF_API_TOKEN
     valueFrom:

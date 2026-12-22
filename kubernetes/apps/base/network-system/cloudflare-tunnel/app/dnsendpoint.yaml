@@ -31,3 +31,19 @@ spec:
       recordType: CNAME
       targets:
         - "external.${CLUSTER_DOMAIN}"
+---
+# Sketch Rivals (game-servers/arena-platform) is on another zone in the same Cloudflare account, so its
+# record points straight at the tunnel.
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: sketchrivals
+  namespace: networking
+  annotations:
+    external-dns.kubernetes.io/external: 'true'
+spec:
+  endpoints:
+    - dnsName: sketchrivals.env0.ai
+      recordType: CNAME
+      targets:
+        - "${CLOUDFLARED_TUNNEL_ID}.cfargotunnel.com"

@@ -1,10 +1,10 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
-# Arena: one Node process that runs the game rooms (WebSocket on /ws) and serves the built client,
-# the art pack and the maps on the same port. The image carries its own original placeholder content
-# (/app/content); final art ships the same way, in a new image.
+# Sketch Rivals: one Node process that runs the game rooms (WebSocket on /ws) and serves the built client,
+# the art, sounds and maps on the same port. The image carries all its content (/app/content).
 #
-# LAN only: a Cilium L2 LoadBalancer IP on the home network. No HTTPRoute, no DNS record, no tunnel.
+# Public at https://sketchrivals.env0.ai through the Cloudflare tunnel (httproute.yaml), and on the
+# home network at its Cilium L2 LoadBalancer IP.
 #
 # Rooms are in memory and SQLite has one writer: a single replica, Recreate strategy.
 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/xunholy/arena-platform
-              tag: 0.1.0
+              tag: 0.2.0
             env:
               TZ: ${CLUSTER_TIMEZONE}
               PORT: "8787"
@@ -37,6 +37,13 @@ spec:
               PACK_DIR: /app/content/packs
               MAPS_DIR: /app/content/maps
               DATA_DIR: /srv/data
+              SERVER_NAME: Sketch Rivals
+              CHAT_FILTER: "true"
+              # Only pages served from these addresses may open the game socket.
+              ALLOWED_ORIGINS: https://sketchrivals.env0.ai,http://${CLUSTER_LB_ARENA_PLATFORM:=192.168.50.198}
+              # cloudflared and Envoy run on the pod network. Without this every player would share one
+              # address and hit the per-address connection cap.
+              TRUSTED_PROXY_CIDRS: 10.244.0.0/16
               # Bots keep one public room busy and fill any room with fewer than 4 humans.
               BOT_ROOMS: "1"
               BOT_TARGET: "4"
