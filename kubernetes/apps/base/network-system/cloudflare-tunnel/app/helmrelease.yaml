@@ -116,6 +116,13 @@ spec:
                   originServerName: external.${CLUSTER_DOMAIN}
                   tcpKeepAlive: 7200s
                 service: https://envoy-external.network-system.svc.cluster.local:443
+              - hostname: sketchrivals.env0.ai
+                originRequest:
+                  http2Origin: true
+                  keepAliveTimeout: 3600s
+                  originServerName: external.${CLUSTER_DOMAIN}
+                  tcpKeepAlive: 7200s
+                service: https://envoy-external.network-system.svc.cluster.local:443
               - service: http_status:404
     persistence:
       config-file:
