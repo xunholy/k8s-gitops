@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/xunholy/arena-platform
-              tag: 0.4.0
+              tag: 0.5.1
             env:
               TZ: ${CLUSTER_TIMEZONE}
               PORT: "8787"
@@ -40,7 +40,9 @@ spec:
               SERVER_NAME: Sketch Rivals
               CHAT_FILTER: "true"
               # Only pages served from these addresses may open the game socket.
-              ALLOWED_ORIGINS: https://sketchrivals.env0.ai,http://${CLUSTER_LB_ARENA_PLATFORM:=192.168.50.198}
+              ALLOWED_ORIGINS: https://sketchrivals.env0.ai,http://${CLUSTER_LB_ARENA_PLATFORM:=192.168.50.198},https://*.crazygames.com,capacitor://*.crazygames.com
+              # Schools and shared homes put many players behind one address.
+              MAX_CONNECTIONS_PER_IP: "24"
               # cloudflared and Envoy run on the pod network. Without this every player would share one
               # address and hit the per-address connection cap.
               TRUSTED_PROXY_CIDRS: 10.244.0.0/16
