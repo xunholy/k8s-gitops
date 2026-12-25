@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: adminer
-              tag: 6.3.2@sha256:0880577b7461faa752da5b2387c208ff9fa4ce07e797c489d3ad87810ba0f2bd
+              tag: 6.3.2@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
             env:
               TZ: ${CLUSTER_TIMEZONE}
               # Default server pre-filled in the login form so an admin
