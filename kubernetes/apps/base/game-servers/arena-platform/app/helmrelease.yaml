@@ -40,7 +40,7 @@ spec:
               SERVER_NAME: Sketch Rivals
               CHAT_FILTER: "true"
               # Only pages served from these addresses may open the game socket.
-              ALLOWED_ORIGINS: https://sketchrivals.env0.ai,http://${CLUSTER_LB_ARENA_PLATFORM:=192.168.50.198},https://*.crazygames.com,capacitor://*.crazygames.com
+              ALLOWED_ORIGINS: https://sketchrivals.env0.ai,http://${CLUSTER_LB_ARENA_PLATFORM:=192.168.50.198},https://*.crazygames.com,capacitor://*.crazygames.com,https://localhost
               # Schools and shared homes put many players behind one address.
               MAX_CONNECTIONS_PER_IP: "24"
               # cloudflared and Envoy run on the pod network. Without this every player would share one
