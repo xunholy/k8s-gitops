@@ -4,7 +4,12 @@
 # by digest silently held broker/frontend/llm-bridge on 1.24.0-era images through the
 # chart 1.25.0 upgrade (2026-09-17), and Renovate cannot see these blocks anyway
 # (no `repository:` key), so they never got a bump PR. Only postgres stays pinned.
+# Exception: the pins marked TRIAL below, for the preview chart in ocirepository.yaml.
 controller:
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2191
+    sha: "sha256:3fbf18cd27647f5ca0612bd6a34d24ec154e6ee0457d233b8d75bf75793eeece"
   excludedNamespaces:
     - kguardian
   # #1533: per-container exec inventory and observed capability checks (opt-in
@@ -14,6 +19,10 @@ controller:
     capabilities: true
 
 broker:
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2194
+    sha: "sha256:d56e7efc46be905b2e7b352469f13058ad040e1a8d53edeb81cfeb5046809066"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -48,7 +57,17 @@ seccomp:
 syscalls:
   captureLevel: full
 
+frontend:
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2194
+    sha: "sha256:3fa91d65c769461ee80e825422ea4f0f0930fffbe01fc85f550ff55a10987962"
+
 llmBridge:
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2194
+    sha: "sha256:9bd6cb68efe2460122dedbb12980ca66152057c1fb85bcdb548d5d554a0d4563"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
@@ -72,6 +91,14 @@ llmBridge:
 # flows that *would* be denied (and that are explicitly allowed) without
 # blocking traffic. Surfaces in the frontend's "Audit" panel.
 evaluator:
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2190
+    sha: "sha256:b7630bad44c7873c16feaaec41ba4db8869bbde990dddde0838f7213055b83c4"
+  # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
+  # key in kguardian-broker-auth, added out-of-band like the other keys.
+  rbacInventory:
+    enabled: true
   # #1533: ImageTrustPolicy evaluation follows signatureDiscovery (on below).
   # ApplicationSecurityProfile status is opt-in; its CRD is a release resource.
   applicationSecurityProfiles:
