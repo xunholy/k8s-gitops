@@ -161,8 +161,17 @@ supplychain:
 # SBOM, so without this they have no vulnerability data (100 of 124 on
 # 2026-12-28). Reserves 512Mi per node, limit 1Gi / 500m. Needs a `catalog` key
 # in kguardian-broker-auth, added out-of-band like the other keys.
+# Warns whoever applies a workload with unsafe settings (Pod Security Standards,
+# baseline level). The API server does it itself, and nothing is refused.
+admissionPolicies:
+  enabled: true
+  action: Warn
+
 nodeCatalog:
   enabled: true
+  # TRIAL: the default from kguardian#2219, which this preview chart predates.
+  # Remove with the next chart.
+  epoch: 2
   worker:
     # TRIAL pin, remove with the next chart release.
     image:
