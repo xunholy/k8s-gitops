@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2214
-    sha: "sha256:3b3b74926e7db1f3830d4f6045a2311320a5e140d291c9a8e25b11abc7161315"
+    tag: pr-2216
+    sha: "sha256:14f7806744be74403de4c17fe7a0afe15a3400e42671f6b30432ec3112e24885"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -25,8 +25,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2214
-    sha: "sha256:2c2bb04fbbb78bef14835619c5bc891ce1f75bbc2fcd159a76ceb3d9d746908a"
+    tag: pr-2216
+    sha: "sha256:ebe2d25f3a3e5a8670fb947252a4a9a1c343faaacb77b0558b69329fa4170b95"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -69,8 +69,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2213
-    sha: "sha256:5b0dfcccf376468bcf2bc7fbe54584431791790e46da3e7ea141299c0f155d15"
+    tag: pr-2216
+    sha: "sha256:2779617785bf9ce7806f8ad101c9a786b8154ff6c45b9f5442d16e0da23ffee0"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
