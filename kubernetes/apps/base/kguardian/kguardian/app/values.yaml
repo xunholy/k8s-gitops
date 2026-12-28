@@ -21,8 +21,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2209
-    sha: "sha256:3bab1317861807e56e498dacab65ff54c6084e80daf489be2995035d33ebcf4d"
+    tag: pr-2213
+    sha: "sha256:7d16cd653a573804c26f4d0c5179912d7e7027e84ec86e3243836b4bf2a54000"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -65,8 +65,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2208
-    sha: "sha256:8ecc3c9053a9c04b7880e842d602ea8a448eba887a0a8edbe6f73fb4356e6949"
+    tag: pr-2213
+    sha: "sha256:5b0dfcccf376468bcf2bc7fbe54584431791790e46da3e7ea141299c0f155d15"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
