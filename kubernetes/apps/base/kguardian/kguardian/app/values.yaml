@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2212
-    sha: "sha256:5902003576b4339745b967dfafb8d18deb87f3c7bfa9075466dae6770c53ee31"
+    tag: pr-2214
+    sha: "sha256:3b3b74926e7db1f3830d4f6045a2311320a5e140d291c9a8e25b11abc7161315"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -25,8 +25,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2213
-    sha: "sha256:7d16cd653a573804c26f4d0c5179912d7e7027e84ec86e3243836b4bf2a54000"
+    tag: pr-2214
+    sha: "sha256:2c2bb04fbbb78bef14835619c5bc891ce1f75bbc2fcd159a76ceb3d9d746908a"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -126,6 +126,10 @@ evaluator:
 # installed on this cluster, so that source is off.
 supplychain:
   enabled: true
+  # TRIAL pin, remove with the next chart release.
+  image:
+    tag: pr-2214
+    sha: "sha256:fa898d586234fbcbdbd42a2055c5262caea2830b1cfebdcd796d0bc7e6cf5f50"
   sources:
     trivyOperator:
       enabled: false
@@ -146,6 +150,8 @@ supplychain:
 # in kguardian-broker-auth, added out-of-band like the other keys.
 nodeCatalog:
   enabled: true
+  # Vulnerabilities in the nodes' own software. Adds a 500Mi emptyDir.
+  nodePackages: true
 
 database:
   # Pin postgres image — `latest` drifts and PG major-version bumps break the on-disk format
