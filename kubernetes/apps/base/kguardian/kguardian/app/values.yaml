@@ -25,8 +25,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2216
-    sha: "sha256:ebe2d25f3a3e5a8670fb947252a4a9a1c343faaacb77b0558b69329fa4170b95"
+    tag: pr-2218
+    sha: "sha256:f0e08c52bcc9c6234b34205ac98ee1121794bda9f4a9d4da48c75e1d2211da51"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -106,8 +106,8 @@ llmBridge:
 evaluator:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2208
-    sha: "sha256:3a506870988cbe58e609edb0c5f8782c45318958f4500380a1aa9c6274a79aaf"
+    tag: pr-2218
+    sha: "sha256:8941596ff30972c7f40f99e318e72c70f8e57eacdaf7279292c42f1eca4eb7a9"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
@@ -115,6 +115,10 @@ evaluator:
   # Which workloads the applied NetworkPolicies and Cilium policies restrict,
   # for the network controls of the compliance report. Same `rbac` key.
   networkPolicyInventory:
+    enabled: true
+  # Passwords, keys and tokens in the ConfigMaps running pods use. Reports the
+  # names of the settings, never a value. Same `rbac` key.
+  configMapSecrets:
     enabled: true
   # #1533: ImageTrustPolicy evaluation follows signatureDiscovery (on below).
   # ApplicationSecurityProfile status is opt-in; its CRD is a release resource.
