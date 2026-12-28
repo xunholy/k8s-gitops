@@ -8,8 +8,12 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2207
-    sha: "sha256:b15f965b8a09a4a1c8637e12bc72694d2fd2f07a4f6eb965ce1ea146a857e449"
+    tag: pr-2212
+    sha: "sha256:5902003576b4339745b967dfafb8d18deb87f3c7bfa9075466dae6770c53ee31"
+  # How the kubelets and the control plane are configured, for the compliance
+  # report.
+  nodeChecks:
+    enabled: true
   excludedNamespaces:
     - kguardian
   # #1533: per-container exec inventory and observed capability checks (opt-in
