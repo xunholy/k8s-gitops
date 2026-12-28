@@ -21,8 +21,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2208
-    sha: "sha256:b5d42078b4bcff4e544d090b4d2923a9f5fa652303b0d10ea5022d549f8745dc"
+    tag: pr-2209
+    sha: "sha256:3bab1317861807e56e498dacab65ff54c6084e80daf489be2995035d33ebcf4d"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
