@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/k8snetworkplumbingwg/multus-cni
-              tag: latest@sha256:abe536c74ac65616c54757041a1fff6cd97a399447ea825db8d497f21e055a75
+              tag: latest@sha256:9a2426745f77c615b2510483420a31705df810c3a43445f65b6072da5d58ef02
             command:
               - /thin_entrypoint
             args:
