@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2191
-    sha: "sha256:3fbf18cd27647f5ca0612bd6a34d24ec154e6ee0457d233b8d75bf75793eeece"
+    tag: pr-2207
+    sha: "sha256:b15f965b8a09a4a1c8637e12bc72694d2fd2f07a4f6eb965ce1ea146a857e449"
   excludedNamespaces:
     - kguardian
   # #1533: per-container exec inventory and observed capability checks (opt-in
@@ -21,14 +21,19 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2194
-    sha: "sha256:d56e7efc46be905b2e7b352469f13058ad040e1a8d53edeb81cfeb5046809066"
+    tag: pr-2208
+    sha: "sha256:b5d42078b4bcff4e544d090b4d2923a9f5fa652303b0d10ea5022d549f8745dc"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
   auth:
     enabled: true
     existingSecret: kguardian-broker-auth
+  # Who viewed or exported a report, or was refused. Read it with
+  # `kubectl kguardian access-log` and the admin token.
+  accessLog:
+    enabled: true
+    retentionDays: 90
   # Both of the next two now MATCH the chart 1.12.0 defaults (kept explicit
   # for clarity, not because an override is required):
   # - dbPoolMaxSize 32 keeps headroom over audit.inflightPermits (16) so
@@ -60,14 +65,18 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2194
-    sha: "sha256:3fa91d65c769461ee80e825422ea4f0f0930fffbe01fc85f550ff55a10987962"
+    tag: pr-2208
+    sha: "sha256:8ecc3c9053a9c04b7880e842d602ea8a448eba887a0a8edbe6f73fb4356e6949"
+  # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
+  # it sets, for the names in the access log.
+  sso:
+    userHeader: x-auth-request-email
 
 llmBridge:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2194
-    sha: "sha256:9bd6cb68efe2460122dedbb12980ca66152057c1fb85bcdb548d5d554a0d4563"
+    tag: pr-2207
+    sha: "sha256:0753978cf9bdd5f82d4083f4596e5f30981e20cdc81d4d75ad948016ffe4d06f"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
@@ -93,11 +102,15 @@ llmBridge:
 evaluator:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2190
-    sha: "sha256:b7630bad44c7873c16feaaec41ba4db8869bbde990dddde0838f7213055b83c4"
+    tag: pr-2208
+    sha: "sha256:3a506870988cbe58e609edb0c5f8782c45318958f4500380a1aa9c6274a79aaf"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
+    enabled: true
+  # Which workloads the applied NetworkPolicies and Cilium policies restrict,
+  # for the network controls of the compliance report. Same `rbac` key.
+  networkPolicyInventory:
     enabled: true
   # #1533: ImageTrustPolicy evaluation follows signatureDiscovery (on below).
   # ApplicationSecurityProfile status is opt-in; its CRD is a release resource.
