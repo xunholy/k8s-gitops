@@ -137,6 +137,15 @@ supplychain:
       enabled: true
   grype:
     enabled: true
+    # A refresh holds two 4 GB databases; 8Gi got the pod evicted
+    # (kguardian#2217). Remove with the next chart release.
+    persistence:
+      size: 12Gi
+    resources:
+      requests:
+        ephemeral-storage: 9Gi
+      limits:
+        ephemeral-storage: 13Gi
   brokerIngest:
     enabled: true
   registryLookup:
