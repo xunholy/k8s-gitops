@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2216
-    sha: "sha256:14f7806744be74403de4c17fe7a0afe15a3400e42671f6b30432ec3112e24885"
+    tag: pr-2219
+    sha: "sha256:b76c1645425f40b94f829e71ccc88c2fd3302b6697d248b8dbbd1ed4370e1818"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -25,8 +25,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2218
-    sha: "sha256:f0e08c52bcc9c6234b34205ac98ee1121794bda9f4a9d4da48c75e1d2211da51"
+    tag: pr-2219
+    sha: "sha256:ebe68fd018bcc3f9ec0a9891f95d6318de38373e2aa1a43ff6a3375d8be748ff"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -163,6 +163,11 @@ supplychain:
 # in kguardian-broker-auth, added out-of-band like the other keys.
 nodeCatalog:
   enabled: true
+  worker:
+    # TRIAL pin, remove with the next chart release.
+    image:
+      tag: pr-2219
+      sha: "sha256:4fb59c862d089f28be7731c1f430681d5311149736dd5c61f0c9375b970cfa0c"
   # Vulnerabilities in the nodes' own software. Adds a 500Mi emptyDir.
   nodePackages: true
 
