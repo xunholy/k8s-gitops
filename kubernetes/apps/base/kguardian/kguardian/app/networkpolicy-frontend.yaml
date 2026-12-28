@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/networking.k8s.io/networkpolicy_v1.json
+# Only the envoy gateways may reach the UI. They do the sign-in (securitypolicy.yaml)
+# and set the user's name for the access log; any other pod could read the reports
+# without signing in, and choose the name. The kubelet's probes come from the host,
+# which Cilium always allows, and so do port-forwards.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kguardian-frontend
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: kguardian-frontend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: proxy
+              app.kubernetes.io/managed-by: envoy-gateway
+              app.kubernetes.io/name: envoy
+      ports:
+        - { protocol: TCP, port: 5173 }

@@ -8,6 +8,7 @@ resources:
   - httproute.yaml
   - httproute-oauth.yaml
   - securitypolicy.yaml
+  - networkpolicy-frontend.yaml
   - ocirepository.yaml
   - pvc-database.yaml
   - pvc-dumps.yaml
