@@ -1,0 +1,11 @@
+# Kubelets ask the cluster CA for their serving certificate (approved by kubelet-csr-approver)
+# and the API server checks it. Order matters: every kubelet needs a signed certificate before
+# the API server gets kubelet-certificate-authority, or logs, exec and port-forward fail.
+machine:
+  kubelet:
+    extraConfig:
+      serverTLSBootstrap: true
+cluster:
+  apiServer:
+    extraArgs:
+      kubelet-certificate-authority: /system/secrets/kubernetes/kube-apiserver/ca.crt

@@ -163,7 +163,11 @@ spec:
             - -leader-election
           env:
             - name: PROVIDER_REGEX
-              value: ^talos-\d$
+              value: ^talos-[a-z0-9]{3}-[a-z0-9]{3}$
+            - name: PROVIDER_IP_PREFIXES
+              value: 192.168.50.101/32,192.168.50.102/32,192.168.50.103/32
+            - name: BYPASS_DNS_RESOLUTION
+              value: "true"
             - name: ALLOWED_DNS_NAMES
               value: "1"
           ports:

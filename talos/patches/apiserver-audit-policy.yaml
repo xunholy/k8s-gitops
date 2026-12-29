@@ -6,7 +6,16 @@ cluster:
       omitStages:
         - RequestReceived
       rules:
-        # Reads are ~90% of volume and never needed for forensics here.
+        # Who read which Secret. The control plane reads them all the time, so skip its own reads.
+        - level: None
+          users: ["system:apiserver", "system:kube-scheduler", "system:kube-controller-manager"]
+          verbs: ["get", "list", "watch"]
+        - level: Metadata
+          verbs: ["get", "list", "watch"]
+          resources:
+            - group: ""
+              resources: ["secrets"]
+        # Other reads are ~90% of volume and never needed for forensics here.
         - level: None
           verbs: ["get", "list", "watch"]
         # Leader-election and endpoint churn from controllers.

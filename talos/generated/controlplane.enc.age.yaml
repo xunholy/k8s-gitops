@@ -22,6 +22,7 @@ machine:
     disableManifestsDirectory: true
     extraConfig:
       serializeImagePulls: false
+      serverTLSBootstrap: true
       # Image GC: kubelet default is threshold-only (85/80%) with age-GC off, so every
       # Renovate-bumped image version was retained forever (2,343 images / 399 GiB on
       # talos-eha-ot0, 2026-09-17). Age out images unused for 7d and engage threshold GC
@@ -133,6 +134,7 @@ cluster:
       oidc-issuer-url: https://dex.owncloud.ai
       oidc-username-claim: email
       oidc-groups-claim: groups
+      kubelet-certificate-authority: ENC[AES256_GCM,data:EDfCLByUypE3usdU9/U2UJbMgMq/hvr3oj/RGltIeKadfu2DbepUacjn1mE3XvMA,iv:7vZql2OwbQmqfAqyZSq4egwk2H9Q3UZTsR1bOZD14HA=,tag:QGkDA0zBDvJji8eK7xW51w==,type:str]
     disablePodSecurityPolicy: true
     admissionControl:
       - name: PodSecurity
@@ -162,6 +164,24 @@ cluster:
       omitStages:
         - RequestReceived
       rules:
+        - level: None
+          users:
+            - system:apiserver
+            - system:kube-scheduler
+            - system:kube-controller-manager
+          verbs:
+            - get
+            - list
+            - watch
+        - level: Metadata
+          verbs:
+            - get
+            - list
+            - watch
+          resources:
+            - group: ""
+              resources:
+                - secrets
         - level: None
           verbs:
             - get
@@ -239,8 +259,8 @@ sops:
         dFBVTU9qM3c5RVdPTHlkVWNJaFFobE0Ke4BxgKHyPi9Iuhjd3BNgtk/bZFoJMnuN
         uaCVrMIf5RvkiqvFFC6t0O8Baci/GkuqWiiigPxGm0iT1XWNV/EH6Q==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-09-16T21:12:15Z"
-  mac: ENC[AES256_GCM,data:JKCQr9bP3TcsLxVA6j+Ia6Gtw0bh1OGAFR4zXnZwHT2cs+Yhc1o88r6/gCYSh8yxIgoPfy4mHAd5hYgRw/29Vm/1838t3mQPuWoyuu3w7kFM+Um6TqcvXwEA18EUGW/3ynd7s5gSpdUWEOupAhpl3ikIokUkHndoHvhbMQvefFs=,iv:jK2gak79mRh5LAZ5zWsI4tWi9/Wg8qPFEb/R6h8Y1Mw=,tag:sok4RrbG8nB0iYGRXCThOQ==,type:str]
+  lastmodified: "2026-12-29T23:28:19Z"
+  mac: ENC[AES256_GCM,data:xUxnr7FynVi3GEGBg62nw2VNTw2FwFuJfDzvxSPtnkxRYTUamrHyZsjU6NbWCvORORysUiB9N7eVzDSwn0ObZhbL6rf07jk1wE7hgDXrvG0bS6dq8iXtq0iOSyCAnoSmXsoMU46zwkZKCGJDhBbfbS8KyC4nB5RB25sKv75z1M4=,iv:udXDW9qe5QFebqH3hPYaDUqe1no0cpAJatdathj9n/M=,tag:hRkmh1kKd5tYXhGd+d6uZg==,type:str]
   encrypted_regex: ((?i)(pass|secret($|[^N])|ca|crt|key|token|^data$|^stringData$))
   mac_only_encrypted: true
   version: 3.12.1
@@ -263,8 +283,8 @@ sops:
         dFBVTU9qM3c5RVdPTHlkVWNJaFFobE0Ke4BxgKHyPi9Iuhjd3BNgtk/bZFoJMnuN
         uaCVrMIf5RvkiqvFFC6t0O8Baci/GkuqWiiigPxGm0iT1XWNV/EH6Q==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-09-16T21:12:15Z"
-  mac: ENC[AES256_GCM,data:JKCQr9bP3TcsLxVA6j+Ia6Gtw0bh1OGAFR4zXnZwHT2cs+Yhc1o88r6/gCYSh8yxIgoPfy4mHAd5hYgRw/29Vm/1838t3mQPuWoyuu3w7kFM+Um6TqcvXwEA18EUGW/3ynd7s5gSpdUWEOupAhpl3ikIokUkHndoHvhbMQvefFs=,iv:jK2gak79mRh5LAZ5zWsI4tWi9/Wg8qPFEb/R6h8Y1Mw=,tag:sok4RrbG8nB0iYGRXCThOQ==,type:str]
+  lastmodified: "2026-12-29T23:28:19Z"
+  mac: ENC[AES256_GCM,data:xUxnr7FynVi3GEGBg62nw2VNTw2FwFuJfDzvxSPtnkxRYTUamrHyZsjU6NbWCvORORysUiB9N7eVzDSwn0ObZhbL6rf07jk1wE7hgDXrvG0bS6dq8iXtq0iOSyCAnoSmXsoMU46zwkZKCGJDhBbfbS8KyC4nB5RB25sKv75z1M4=,iv:udXDW9qe5QFebqH3hPYaDUqe1no0cpAJatdathj9n/M=,tag:hRkmh1kKd5tYXhGd+d6uZg==,type:str]
   encrypted_regex: ((?i)(pass|secret($|[^N])|ca|crt|key|token|^data$|^stringData$))
   mac_only_encrypted: true
   version: 3.12.1
@@ -286,14 +306,14 @@ sops:
     - recipient: age19gj66fq5v2veu940ftyj4pkw0w5tgxgddlyqnd00pnjzyndevurqx70g4t
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxS3Y3T2t1a0NOU1hEYVI0
-        TkJJUVhxVXZhTXNsMzNkaE5zOEVBK25pMW44ClVORVBzczNxUFdRaUtLemNvb055
-        Sk0ybmhUUmRLWmV5OHBPMG9aVzhlM2sKLS0tIFN6ekhPZkxOd044SkVwM1ExOFhr
-        Y1U5bDJiZDBseGs2czd6NFI5NFdsV2MKMNAGeua1DnTTcHu0Tsug9/Ds1ZpHPRYu
-        QCzFUMlhzmBQatzyvEjUS6wzAvE9bg7P6iPkIz6r2JHCdSfg10Rv6w==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB0SXZyMHBEc2ZTU2pva0o3
+        cjhSbzlRVnh4WlZzWmpYejY2SEU0TktGRlRVCjdRWjB6OEdQUmpWNWtybjgwNkFv
+        NjhuTDYvRFJJb0ZqNGZFK1huWm5nN2cKLS0tIC9EOW9LTlJVYUt4MExoTnF5ZVJn
+        dFBVTU9qM3c5RVdPTHlkVWNJaFFobE0Ke4BxgKHyPi9Iuhjd3BNgtk/bZFoJMnuN
+        uaCVrMIf5RvkiqvFFC6t0O8Baci/GkuqWiiigPxGm0iT1XWNV/EH6Q==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2026-10-08T03:58:05Z"
-  mac: ENC[AES256_GCM,data:FH9CZkxERQ+LBeYmLZXxzfdfmR1tIx91d8IQKz5gSyEWT8cH0HmH3Y5SZltUMWywCpeo/5/G4EfzClKE/pQ1hGNICqbuZSXyp9NR5jlNnNm47OWkrltn0utaWBqfdG1zuQr5Mqhm+KXJvruqvxfpOYRo43wXTxhBTcBQUpEzWlM=,iv:aHQEnUNEILC9uAAGXKkhyOO/+c8UtqvyacFUOK6rXd0=,tag:P/co5+ocXz0cH/yKVI1JwA==,type:str]
+  lastmodified: "2026-12-29T23:28:19Z"
+  mac: ENC[AES256_GCM,data:xUxnr7FynVi3GEGBg62nw2VNTw2FwFuJfDzvxSPtnkxRYTUamrHyZsjU6NbWCvORORysUiB9N7eVzDSwn0ObZhbL6rf07jk1wE7hgDXrvG0bS6dq8iXtq0iOSyCAnoSmXsoMU46zwkZKCGJDhBbfbS8KyC4nB5RB25sKv75z1M4=,iv:udXDW9qe5QFebqH3hPYaDUqe1no0cpAJatdathj9n/M=,tag:hRkmh1kKd5tYXhGd+d6uZg==,type:str]
   encrypted_regex: ((?i)(pass|secret($|[^N])|ca|crt|key|token|^data$|^stringData$))
   mac_only_encrypted: true
   version: 3.12.1
