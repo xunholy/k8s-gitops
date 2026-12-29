@@ -17,8 +17,6 @@ spec:
   valuesFrom:
     - kind: ConfigMap
       name: mincraft-bedrock-values
-    - kind: Secret
-      name: mincraft-bedrock-secret-values
   postRenderers:
     # IMPORTANT: Does not work with multus when using hostNetwork: true
     - kustomize:

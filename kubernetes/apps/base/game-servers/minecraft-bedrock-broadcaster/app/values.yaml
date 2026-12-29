@@ -12,6 +12,7 @@ minecraftServer:
   gameMode: survival
   playerIdleTimeout: 10
   cheats: true
+  enableSSH: true
   enableLanVisibility: true
   defaultPermission: operator
   serviceType: LoadBalancer
@@ -19,6 +20,12 @@ minecraftServer:
   # Check accounts against Minecraft account service.
   onlineMode: false
   texturepackRequired: true
+extraEnv:
+  RCON_PASSWORD:
+    valueFrom:
+      secretKeyRef:
+        name: minecraft-bedrock-broadcaster-rcon
+        key: RCON_PASSWORD
 podAnnotations:
   k8s.v1.cni.cncf.io/networks: network-system/wifi-network
 persistence:

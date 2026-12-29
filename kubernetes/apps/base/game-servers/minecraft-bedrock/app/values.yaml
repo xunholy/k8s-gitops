@@ -12,12 +12,19 @@ minecraftServer:
   gameMode: survival
   playerIdleTimeout: 10
   cheats: true
+  enableSSH: true
   enableLanVisibility: true
   defaultPermission: operator
   serviceType: LoadBalancer
   # TODO: Consider disabling if Microsoft login failure occurs;
   # Check accounts against Minecraft account service.
   onlineMode: false
+extraEnv:
+  RCON_PASSWORD:
+    valueFrom:
+      secretKeyRef:
+        name: minecraft-bedrock-rcon
+        key: RCON_PASSWORD
 podAnnotations:
   k8s.v1.cni.cncf.io/networks: network-system/wifi-network
 persistence:

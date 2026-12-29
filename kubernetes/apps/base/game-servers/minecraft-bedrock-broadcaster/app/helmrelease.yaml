@@ -17,8 +17,6 @@ spec:
   valuesFrom:
     - kind: ConfigMap
       name: minecraft-bedrock-broadcaster-values
-    - kind: Secret
-      name: minecraft-bedrock-broadcaster-secret-values
   postRenderers:
     # IMPORTANT: Does not work with multus when using hostNetwork: true
     - kustomize:
