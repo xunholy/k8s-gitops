@@ -7,4 +7,5 @@ resources:
   - grafana.yaml
   - grafanadatasource.yaml
   - httproute.yaml
+  - secret.yaml
   - servicemonitor.yaml

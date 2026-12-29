@@ -24,7 +24,6 @@ spec:
       name: "GitHub SSO"
       allow_sign_up: "true"
       client_id: ${GRAFANA_AUTH_GENERIC_CLIENT_ID}
-      client_secret: ${GRAFANA_AUTH_GENERIC_CLIENT_SECRET}
       scopes: "openid profile email groups"
       email_attribute_path: email
       login_attribute_path: username
@@ -66,6 +65,11 @@ spec:
                     secretKeyRef:
                       name: grafana-admin-credentials
                       key: GF_SECURITY_ADMIN_PASSWORD
+                - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      name: grafana-oauth
+                      key: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
