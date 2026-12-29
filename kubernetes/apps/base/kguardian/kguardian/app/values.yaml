@@ -8,7 +8,7 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2247
+    tag: pr-2248
     sha: "sha256:9c9e6982c296ebf69b7f5019a747f134b42d148bb1848d2849a9c905aeb2a2b2"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
@@ -35,7 +35,7 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2247
+    tag: pr-2248
     sha: "sha256:3ad4048dce9ff9d2d020ac5c0c3cccc9b219ca943b3db366b6189475e87dc52c"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
@@ -79,7 +79,7 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2247
+    tag: pr-2248
     sha: "sha256:200eb45f4162af0fcf6a077cd54e684411f0c9e9eccd618ebd705a0fc5c6ae2b"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
@@ -89,7 +89,7 @@ frontend:
 llmBridge:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2247
+    tag: pr-2248
     sha: "sha256:8d14066e19bd81c18f587279a89a44e5cb33b66bfe40efb88fa17e19a60ee6b3"
   enabled: true
   secrets:

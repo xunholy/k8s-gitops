@@ -26,5 +26,5 @@ spec:
     # TRIAL: preview chart of kguardian#2244 (compliance report and history,
     # network policy checks, access log, node checks, node packages, secrets in ConfigMaps and images, admission warnings, roles, file changes, malware signatures). Move to the next release and
     # drop the image pins in values.yaml when it is out.
-    tag: 1.29.2-pr2247
+    tag: 1.29.2-pr2248
   url: oci://ghcr.io/kguardian-dev/charts/kguardian
