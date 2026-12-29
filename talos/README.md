@@ -65,7 +65,7 @@ sops -d talos/generated/node.enc.yaml > talos/generated/node.yaml
 Download the latest Talos binary by substituting the version in the download URL:
 
 ```bash
-curl -L https://github.com/siderolabs/talos/releases/download/v1.14.5/talosctl-linux-amd64 -o talosctl
+curl -L https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64 -o talosctl
 sudo mv talosctl /usr/local/bin/talosctl
 sudo chmod +x /usr/local/bin/talosctl
 ```
@@ -94,7 +94,7 @@ kubectl drain <node> --ignore-daemonsets --delete-emptydir-data --timeout=25m
 
 # 3. Upgrade through another node's endpoint; talosctl uncordons when Ready.
 talosctl -e <other-node-ip> -n <node-ip> upgrade \
-  --image factory.talos.dev/installer/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14:v1.14.5
+  --image factory.talos.dev/installer/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14:v1.15.0
 
 # 4. Wait for Ceph to return to 81 active+clean, the host noout flag to clear
 #    and every workload to be Ready before the next node.
@@ -104,10 +104,12 @@ The drain also re-stages every RBD volume on the node, which is how CSI cephx
 key rotations reach volumes that are already mounted.
 
 Then upgrade Kubernetes (dry-run first; it re-applies the CNI and
-`extraManifests`, so they must match what Flux runs):
+`extraManifests`, so they must match what Flux runs). Go one minor version at a time,
+and keep `--manifests-no-prune`: without it the Cilium TLS Secrets, which are not in
+the bootstrap manifests, would be pruned:
 
 ```bash
-talosctl -n <node-ip> upgrade-k8s --to 1.36.5 --dry-run
+talosctl -n <node-ip> upgrade-k8s --to 1.38.0 --manifests-no-prune --dry-run
 ```
 
 ## Step 6: Adding Protectli AMD64 Devices
@@ -119,7 +121,7 @@ Install Ubuntu onto the device and complete the setup.
 Run the following commands:
 
 ```bash
-wget https://factory.talos.dev/image/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14/v1.14.5/metal-amd64.iso
+wget https://factory.talos.dev/image/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14/v1.15.0/metal-amd64.iso
 dd if=metal-amd64.iso of=/dev/sda && sync
 ```
 
