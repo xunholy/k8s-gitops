@@ -34,7 +34,7 @@ spec:
             envFrom:
               - secretRef:
                   name: recyclarr-secret
-            args: ["sync"]
+            args: ["recyclarr", "sync", "--log"]
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -42,8 +42,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
+                memory: 192Mi
               limits:
-                memory: 128Mi
+                memory: 512Mi
         pod:
           restartPolicy: Never
     persistence:
