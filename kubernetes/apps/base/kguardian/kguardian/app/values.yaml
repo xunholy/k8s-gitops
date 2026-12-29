@@ -42,8 +42,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2257
-    sha: "sha256:8d0bd8716757156a93a2bd789a34ad539b9236905c237334de30e4048cd21a17"
+    tag: pr-2262
+    sha: "sha256:ccb00af71412092aeac15258a6f7ad8f5c1723f8d11a7e8b15bc510f6c59bdd9"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -55,6 +55,9 @@ broker:
   accessLog:
     enabled: true
     retentionDays: 90
+  # Keys for programs outside the cluster, at /v1 (httproute-api.yaml).
+  apiKeys:
+    enabled: true
   # Both of the next two now MATCH the chart 1.12.0 defaults (kept explicit
   # for clarity, not because an override is required):
   # - dbPoolMaxSize 32 keeps headroom over audit.inflightPermits (16) so
@@ -86,8 +89,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2257
-    sha: "sha256:bb520387e50bc8747c4adeb62c1575530180ee961bc7152a1e935ccb9cf24e8e"
+    tag: pr-2262
+    sha: "sha256:2cde77e086776caf5874a61259c454f2915fe1d36b5aa5edc4afd86d17353b6c"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -105,6 +108,8 @@ frontend:
         assistant: true
         # Needs the audit key in kguardian-broker-auth, added out-of-band.
         accessLog: true
+        # Needs the apikeys key in the same Secret.
+        apiKeys: true
   resources:
     requests:
       memory: 136Mi
