@@ -2,18 +2,6 @@
 version: '3.41.0'
 
 tasks:
-  secrets:
-    desc: "Install cluster secrets and configs; Only to be used when updating secrets manually"
-    env:
-      GOOGLE_APPLICATION_CREDENTIALS: ~/raspbernetes-d72f2d61e4ac.json
-    cmds:
-      - cmd: |
-          kubectl create namespace flux-system --dry-run=client -oyaml | kubectl apply -f -
-          sops --decrypt "kubernetes/clusters/{{.CLUSTER}}/secrets/sops-gpg.encrypted.yaml" | kubectl apply -f -
-          sops --decrypt "kubernetes/clusters/{{.CLUSTER}}/secrets/cluster-secrets.enc.age.yaml" | kubectl apply -f -
-          kubectl apply -f kubernetes/clusters/{{.CLUSTER}}/secrets/cluster-config.yaml
-        silent: false
-
   tenant:
     desc: "Create a new tenant in FluxCD"
     cmds:

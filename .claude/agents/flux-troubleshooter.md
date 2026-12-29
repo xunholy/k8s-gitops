@@ -31,7 +31,7 @@ When analyzing Flux issues, follow this systematic approach:
 
 4. **Check SOPS Decryption**
    - If secrets involved, verify decryption config in Kustomization
-   - Ensure `sops-gpg` or `sops-age` secret exists in namespace
+   - Ensure `sops-age-secret` exists in namespace
    - Check for decryption errors in kustomize-controller logs
 
 5. **Review Controller Logs**
@@ -68,7 +68,7 @@ When analyzing Flux issues, follow this systematic approach:
 ### Kustomization Failures
 
 **Decryption Failed:**
-- Verify SOPS secret exists: `kubectl get secret -n flux-system sops-gpg`
+- Verify SOPS secret exists: `kubectl get secret -n flux-system sops-age-secret`
 - Check encryption fingerprints match
 
 **Dependency Not Ready:**

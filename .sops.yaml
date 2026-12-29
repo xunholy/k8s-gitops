@@ -1,8 +1,8 @@
 ---
 # creation rules are evaluated sequentially, the first match wins
 creation_rules:
-  # secret files using GCP KMS to encrypt the stored PGP keys
-  - path_regex: kubernetes/clusters/.*/secrets/sops-gpg.encrypted.ya?ml
+  # The age key itself, encrypted with GCP KMS so it can be recovered without this key
+  - path_regex: kubernetes/clusters/.*/secrets/sops-age.encrypted.ya?ml
     encrypted_regex: ^(data|stringData)$
     unencrypted-regex: ^(description|metadata)$
     gcp_kms: projects/raspbernetes/locations/global/keyRings/sops/cryptoKeys/sops-key

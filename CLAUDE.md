@@ -59,16 +59,15 @@ The repository uses [Task](https://taskfile.dev) for automation. All commands sh
 
 ```bash
 # FluxCD Operations
-task flux:bootstrap          # Bootstrap Flux Operator via Helmfile
-task flux:secrets           # Install cluster secrets (SOPS decrypt + apply)
-task fluxcd:bootstrap       # Alternative bootstrap path
+task fluxcd:bootstrap       # Install cluster secrets, then Flux Operator via Helmfile
+task fluxcd:secrets         # Install cluster secrets only (SOPS decrypt + apply)
 task fluxcd:diff            # Preview FluxCD operator changes
 
 # Talos Operations
 task talos:config           # Decrypt and load talosconfig to ~/.talos/config
+task talos:renew            # Issue a new one-year talosconfig into git
 
 # Core Operations
-task core:gpg               # Import SOPS PGP keys
 task core:lint              # Run yamllint
 
 # View available tasks
@@ -94,7 +93,7 @@ Active hooks include:
 - Trailing whitespace and EOF fixes
 
 ### Secret Management
-Secrets are encrypted using [SOPS](https://github.com/mozilla/sops) with dual encryption (PGP + GCP KMS):
+Secrets are encrypted using [SOPS](https://github.com/mozilla/sops) with an age key:
 ```bash
 # Edit encrypted files (automatically decrypts/encrypts)
 sops path/to/file.enc.yaml
@@ -104,10 +103,9 @@ sops -d path/to/file.enc.yaml
 ```
 
 **SOPS Configuration:**
-- **PGP Key**: `0635B8D34037A9453003FB7B93CAA682FF4C9014`
 - **Age Key**: `age19gj66fq5v2veu940ftyj4pkw0w5tgxgddlyqnd00pnjzyndevurqx70g4t`
-- **GCP KMS**: Used for stored PGP keys
-- Encrypted files use `.enc.yaml` or `.enc.age.yaml` suffix
+- **GCP KMS**: Encrypts the copy of the age key in `secrets/sops-age.encrypted.yaml`
+- Encrypted files use the `.enc.age.yaml` suffix
 
 ## Key Technologies & Patterns
 
@@ -162,7 +160,7 @@ upgrade:
 ```
 
 ### Security Practices
-- **Dual encryption**: SOPS with PGP (primary) + GCP KMS backup
+- **Encryption**: SOPS with age; GCP KMS protects the stored copy of the age key
 - **Never commit unencrypted secrets**: All secrets use `.enc.yaml` suffix
 - **Policy enforcement**: Kyverno & OPA Gatekeeper
 - **Runtime security**: Falco & Tetragon
@@ -172,17 +170,7 @@ upgrade:
 ## Development Workflow
 
 ### Bootstrap New Cluster
-```bash
-# 1. Set environment variables (CLUSTER_ID defaults to cluster-00)
-# 2. Bootstrap Flux Operator
-task fluxcd:bootstrap  # Installs flux-operator, flux-instance, cert-manager, kustomize-mutating-webhook
-
-# 3. Install cluster secrets
-task flux:secrets      # Decrypts and applies sops-gpg, sops-age, cluster-secrets, github-auth, cluster-config
-
-# 4. Configure Talos
-task talos:config      # Decrypts talosconfig to ~/.talos/config
-```
+Follow "Rebuild the cluster" in `talos/README.md`.
 
 ### Making Changes to Applications
 1. **Edit base configuration** in `kubernetes/apps/base/[system-name]/[app-name]/`
@@ -217,7 +205,6 @@ task talos:config      # Decrypts talosconfig to ~/.talos/config
 ### File Naming
 - `ks.yaml`: Flux Kustomization resources (defines how to apply manifests)
 - `kustomization.yaml`: Kustomize configuration (defines what resources to include)
-- `*.enc.yaml`: SOPS-encrypted with PGP
 - `*.enc.age.yaml`: SOPS-encrypted with Age
 - `helmfile.yaml`: Helmfile configurations (used in bootstrap)
 - `helmrelease.yaml`: Helm release definitions
@@ -263,7 +250,7 @@ dependsOn:
   - Google Cloud Storage for Velero backups
   - OAuth for authentication
 - **GitHub**: Source control, authentication, and OCI registry for Helm charts
-- **SOPS/age**: Secret encryption (requires PGP and/or age key setup)
+- **SOPS/age**: Secret encryption (requires the age key)
 - **Task**: Task runner (must be installed locally)
 - **Helmfile**: Used for bootstrap process
 - **Let's Encrypt**: Certificate generation for secure communication

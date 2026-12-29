@@ -1,66 +1,93 @@
-# Getting Started with Talos
+# Talos
 
-## Step 1: Decide the Kubernetes API Endpoint
+Three control plane nodes, no workers. All three run the same machine config.
 
-Set the Kubernetes API endpoint, for example:
+| Node | Address |
+| --- | --- |
+| talos-eha-ot0 | 192.168.50.101 |
+| talos-3bi-qc3 | 192.168.50.102 |
+| talos-5ve-trz | 192.168.50.103 |
+| Kubernetes API (shared) | 192.168.50.200 |
 
-```bash
-https://192.168.50.200:6443
-```
+- `generated/controlplane.enc.age.yaml`: the full machine config, including every CA and key.
+- `generated/talosconfig.enc.age.yaml`: the client login. It lasts one year.
+- `patches/`: parts of the config kept readable. Change the encrypted file as well.
+- `integrations/`: manifests Talos downloads from the `main` branch at bootstrap.
 
-## Step 2: Generate Cluster Configuration
+## The key that opens everything
 
-Generate the cluster configuration using talosctl:
-
-```bash
-talosctl gen config "talos-default" "https://192.168.50.200:6443"
-```
-
-Configure the endpoints and node:
-
-```bash
-talosctl --talosconfig=./talosconfig \
-  config endpoint 192.168.50.131 192.168.50.132 192.168.50.133
-
-talosctl --talosconfig=./talosconfig \
-  config node 192.168.50.131
-```
-
-Merge the configuration:
+All of the above is encrypted with one age key, kept in `~/.config/sops/age/keys.txt`.
+Without it, recover it from git with access to the `raspbernetes` Google Cloud project:
 
 ```bash
-talosctl config merge ./talosconfig
+export GOOGLE_APPLICATION_CREDENTIALS=~/keys/raspbernetes-d72f2d61e4ac.json
+mkdir -p ~/.config/sops/age
+sops -d kubernetes/clusters/cluster-00/secrets/sops-age.encrypted.yaml \
+  | yq '.data["age.agekey"]' | base64 -d > ~/.config/sops/age/keys.txt
+chmod 600 ~/.config/sops/age/keys.txt
 ```
 
-## Step 3: Configure Control Plane Nodes
+## Renew the client login
 
-Apply the configuration to each control plane node:
+This works even after the old login has expired, because it is issued from the CA in git:
 
 ```bash
-talosctl apply-config --insecure --nodes 192.168.50.121 --file controlplane.yaml
+task talos:renew     # writes a new talosconfig.enc.age.yaml; commit it
+task talos:config    # replaces ~/.talos/config
+talosctl -n 192.168.50.101 kubeconfig --force   # the admin kubeconfig also lasts a year
 ```
 
-After applying the configuration to the first control plane node, bootstrap the cluster:
+The CAs are valid until October 2035. To replace them sooner, for example after a leak,
+run `talosctl rotate-ca` as a dry run first (the default). Afterwards the new CAs must be
+copied into `controlplane.enc.age.yaml`, or git can no longer rebuild the cluster.
 
-```bash
-talosctl bootstrap --nodes 192.168.50.121
-```
+## Change the machine config
 
-## Step 4: Configure Other Nodes
+Patch one node at a time, check it, then record the same change in git. Use `sops set`
+or `sops edit` for the encrypted file: keys containing `ca`, `key`, `token` or `secret`
+are encrypted, and a plain text edit breaks it.
 
-Apply the configuration to each node in the cluster that is not a control plane node:
+A new node, or a new node address, must be added to `providerIpPrefixes` in
+`kubernetes/apps/base/kube-system/kubelet-csr-approver/app/values.yaml` and to
+`integrations/cert-approver/cert-approver.yaml` first. Otherwise its kubelet gets no
+certificate, and logs and exec to that node fail.
 
-```bash
-talosctl apply-config --insecure --nodes 192.168.50.121 --file node.yaml
-```
+## Rebuild the cluster
 
-If the `node.yaml` is encrypted first run the following command:
+`main` must be pushed and public, because Talos downloads the CNI from it. The nodes need
+the addresses in the table; they come from DHCP reservations on the router.
 
-```bash
-sops -d talos/generated/node.enc.yaml > talos/generated/node.yaml
-```
+1. Boot each node from the Talos ISO (see below) and apply the config:
 
-## Step 5: Update Talos Client and Nodes
+   ```bash
+   task talos:config
+   sops -d talos/generated/controlplane.enc.age.yaml > /dev/shm/controlplane.yaml
+   for ip in 192.168.50.101 192.168.50.102 192.168.50.103; do
+     talosctl apply-config --insecure --nodes "$ip" --file /dev/shm/controlplane.yaml
+   done
+   rm /dev/shm/controlplane.yaml
+   ```
+
+2. Start etcd on one node only. Restore the latest snapshot if there is one:
+
+   ```bash
+   talosctl -n 192.168.50.101 bootstrap --recover-from=./etcd.db   # from a snapshot
+   talosctl -n 192.168.50.101 bootstrap                            # or empty
+   talosctl -n 192.168.50.101 kubeconfig --force
+   ```
+
+3. For an empty cluster, install Flux. It then installs everything else:
+
+   ```bash
+   task fluxcd:bootstrap
+   ```
+
+   Flux starts without its Ceph volume and gets it once Ceph is running.
+
+An etcd snapshot holds Kubernetes objects, not application data. If the Ceph disks were
+lost, application data comes back from the VolSync backups on the NAS.
+
+## Upgrade Talos and Kubernetes
 
 Download the latest Talos binary by substituting the version in the download URL:
 
@@ -112,7 +139,7 @@ the bootstrap manifests, would be pruned:
 talosctl -n <node-ip> upgrade-k8s --to 1.38.0 --manifests-no-prune --dry-run
 ```
 
-## Step 6: Adding Protectli AMD64 Devices
+## Protectli AMD64 devices
 
 To boot Talos onto a Protectli device, follow these steps:
 

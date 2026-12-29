@@ -8,6 +8,10 @@ metadata:
 spec:
   decryption:
     provider: sops
+  # source-controller stores artifacts on ceph-block
+  dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
   interval: 30m
   path: ./clusters/cluster-00/flux-system/flux-instance/app
   prune: false

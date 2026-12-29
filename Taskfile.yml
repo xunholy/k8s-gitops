@@ -18,5 +18,4 @@ tasks:
   flux:
     desc: "Install Fluxv2 into a cluster"
     cmds:
-      - task: flux:secrets
-      - task: flux:bootstrap
+      - task: fluxcd:bootstrap

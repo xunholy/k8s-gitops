@@ -36,7 +36,14 @@ releases:
     chart: {{ $fluxInstanceOCI.spec.url }}
     version: "{{ $fluxInstanceOCI.spec.ref.tag }}"
     wait: true
-    values: ['{{ $rootDir }}/kubernetes/clusters/{{ $clusterId }}/flux-system/flux-instance/app/values.yaml']
+    values:
+      - '{{ $rootDir }}/kubernetes/clusters/{{ $clusterId }}/flux-system/flux-instance/app/values.yaml'
+      # Ceph does not exist yet and Flux is what installs it, so start without the
+      # persistent volume. The flux-instance Kustomization adds it once Ceph is up.
+      - instance:
+          storage:
+            class: ""
+            size: ""
     needs: ['flux-system/flux-operator']
 
   - name: cert-manager

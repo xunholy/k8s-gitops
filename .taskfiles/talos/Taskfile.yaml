@@ -4,8 +4,32 @@ version: '3.41.0'
 env:
   TALOS_DIR: "talos/generated"
 
+vars:
+  TALOS_DIR: "talos/generated"
+  ENDPOINT: "https://192.168.50.200:6443"
+  NODES: "192.168.50.101 192.168.50.102 192.168.50.103"
+
 tasks:
   config:
     desc: "Decrypt and Loads TALOSCONFIG into $HOME directory"
     cmds:
+      - mkdir -p "$HOME/.talos"
       - sops -d {{.TALOS_DIR}}/talosconfig.enc.age.yaml > "$HOME/.talos/config"
+
+  renew:
+    desc: "Issue a new one-year talosconfig from the CA in git; works after the old one expired"
+    cmds:
+      - |
+        set -e
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        sops -d {{.TALOS_DIR}}/controlplane.enc.age.yaml > "$tmp/controlplane.yaml"
+        talosctl gen secrets --from-controlplane-config "$tmp/controlplane.yaml" -o "$tmp/secrets.yaml"
+        talosctl gen config cluster-00 {{.ENDPOINT}} --with-secrets "$tmp/secrets.yaml" \
+          --output-types talosconfig -o "$tmp/talosconfig"
+        talosctl --talosconfig "$tmp/talosconfig" config endpoint {{.NODES}}
+        talosctl --talosconfig "$tmp/talosconfig" config node 192.168.50.101
+        sops -e --input-type yaml --output-type yaml \
+          --filename-override {{.TALOS_DIR}}/talosconfig.enc.age.yaml "$tmp/talosconfig" > "$tmp/encrypted.yaml"
+        cat "$tmp/encrypted.yaml" > {{.TALOS_DIR}}/talosconfig.enc.age.yaml
+    silent: true
