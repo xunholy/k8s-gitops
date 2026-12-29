@@ -17,3 +17,7 @@ spec:
       enabled: true
     podSecurityContext:
       seccompProfile: { type: RuntimeDefault }
+    resources:
+      requests:
+        cpu: 10m
+        memory: 120Mi

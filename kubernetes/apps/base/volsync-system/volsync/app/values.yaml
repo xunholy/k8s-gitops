@@ -16,3 +16,6 @@ podSecurityContext:
   runAsUser: 1000
   runAsGroup: 1000
   seccompProfile: { type: RuntimeDefault }
+resources:
+  requests:
+    memory: 208Mi

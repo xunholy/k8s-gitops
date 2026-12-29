@@ -4,10 +4,22 @@ serviceMonitor:
   enabled: true
 grafanaDashboard:
   enabled: true
+resources:
+  requests:
+    cpu: 10m
+    memory: 120Mi
 certController:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 208Mi
   serviceMonitor:
     enabled: true
 webhook:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 200Mi
   replicaCount: 2
   # Admission/conversion webhook for every ExternalSecret; both replicas landed on one node by
   # scheduler luck (2026-09-16 survey). Pin them apart and keep them above ordinary workloads.

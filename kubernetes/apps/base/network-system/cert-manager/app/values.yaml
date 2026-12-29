@@ -38,7 +38,20 @@ topologySpreadConstraints:
         app.kubernetes.io/component: controller
 podDisruptionBudget:
   enabled: true
+resources:
+  requests:
+    cpu: 10m
+    memory: 120Mi
+cainjector:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 176Mi
 webhook:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 88Mi
   # Admission webhook: while it is down every Certificate/Issuer create or update is rejected,
   # which also fails any HelmRelease that ships a Certificate. Two replicas, one per node.
   replicaCount: 2

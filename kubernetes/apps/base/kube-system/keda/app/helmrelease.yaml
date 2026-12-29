@@ -16,6 +16,13 @@ spec:
       replicaCount: 2
     metricsServer:
       replicaCount: 2
+    resources:
+      operator:
+        requests:
+          memory: 168Mi
+      metricServer:
+        requests:
+          memory: 152Mi
     # Two replicas of each were co-located by scheduler luck; enforce one per node.
     topologySpreadConstraints:
       operator:

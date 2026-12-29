@@ -15,3 +15,7 @@ spec:
       seccompProfile: { type: RuntimeDefault }
     securityContext:
       allowPrivilegeEscalation: false
+    resources:
+      requests:
+        cpu: 10m
+        memory: 496Mi

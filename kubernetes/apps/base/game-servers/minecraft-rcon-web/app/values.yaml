@@ -30,3 +30,7 @@ extraEnv:
   # fsGroup: 1000
   # seccompProfile:
   #   type: RuntimeDefault
+resources:
+  requests:
+    cpu: 10m
+    memory: 104Mi

@@ -81,3 +81,7 @@ podSecurityContext:
 securityContext:
   allowPrivilegeEscalation: false
   capabilities: { drop: ["ALL"] }
+resources:
+  requests:
+    cpu: 10m
+    memory: 120Mi

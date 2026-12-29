@@ -13,3 +13,6 @@ spec:
     alertmanagerAddress: http://kube-prometheus-stack-alertmanager.observability.svc.cluster.local:9093
     networkPolicy:
       enabled: false
+    resources:
+      requests:
+        memory: 72Mi

@@ -40,3 +40,7 @@ prometheusRule:
       annotations:
         summary: |-
           The probe targeting {{ $labels.instance }} is currently having connectivity issues
+resources:
+  requests:
+    cpu: 10m
+    memory: 56Mi
