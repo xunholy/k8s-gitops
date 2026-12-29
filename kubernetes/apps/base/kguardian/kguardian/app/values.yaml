@@ -35,8 +35,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2248
-    sha: "sha256:c224ad6f63656f769766b5084e1eb1ad828007ffe25b6ed773287d6feda9b64e"
+    tag: pr-2251
+    sha: "sha256:bdd653e52df4f2a63a840ec36c763e2775352dabff22381e39cc46d6fcfe8189"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -79,8 +79,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2248
-    sha: "sha256:7acfd219465ce37da054dbcde03405e62fdedf65ac2008822a174fbb13a99d61"
+    tag: pr-2249
+    sha: "sha256:c91cef816ba559ac50492051c2d0173247c9965fbdf07c58ea4c2b7866e06b33"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -116,8 +116,8 @@ llmBridge:
 evaluator:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2247
-    sha: "sha256:7d8f33ece3ac59af94d643e71249eb5ad3684f00a17bffe1b027531d656f90a0"
+    tag: pr-2251
+    sha: "sha256:a4c675114cc6739be54e780f39c720e09277363c14ab580ca8f66e8e22ccbe06"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
