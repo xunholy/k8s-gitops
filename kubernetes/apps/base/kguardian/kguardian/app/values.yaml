@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2242
-    sha: "sha256:6c29c9a132568d3d28265e407b308cd90175a8de4b0de4195939c76572641b6a"
+    tag: pr-2247
+    sha: "sha256:9c9e6982c296ebf69b7f5019a747f134b42d148bb1848d2849a9c905aeb2a2b2"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -17,6 +17,9 @@ controller:
   # Programs the image did not ship. Only reports. Do not set `block` here
   # before the list has stayed empty for a while.
   execGuard:
+    mode: audit
+  # Connections that no NetworkPolicy allows. Only reports; `block` refuses them.
+  connectionGuard:
     mode: audit
   # Changes to programs, logins, certificates and cron jobs. Only reports.
   fileChanges:
@@ -32,8 +35,8 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2244
-    sha: "sha256:2d66fe0e70e49357855d403fa6dad8b30d3bb0db18ef89b08a116d74eb75f105"
+    tag: pr-2247
+    sha: "sha256:3ad4048dce9ff9d2d020ac5c0c3cccc9b219ca943b3db366b6189475e87dc52c"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -76,8 +79,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2244
-    sha: "sha256:c1a562c08338c9082693cb17ab4d2e97accc4224b32f9f2496f31577549cbbf6"
+    tag: pr-2247
+    sha: "sha256:200eb45f4162af0fcf6a077cd54e684411f0c9e9eccd618ebd705a0fc5c6ae2b"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -86,8 +89,8 @@ frontend:
 llmBridge:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2242
-    sha: "sha256:e04a99ad5774d9398098083de2be8f50f397b170ba0b498824dc21072f09f226"
+    tag: pr-2247
+    sha: "sha256:8d14066e19bd81c18f587279a89a44e5cb33b66bfe40efb88fa17e19a60ee6b3"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
@@ -113,8 +116,8 @@ llmBridge:
 evaluator:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2240
-    sha: "sha256:b7500e06b116884e7e2448fe7d1f9cc4642c68906aad6d456cec3b39ca30b967"
+    tag: pr-2247
+    sha: "sha256:7d8f33ece3ac59af94d643e71249eb5ad3684f00a17bffe1b027531d656f90a0"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
