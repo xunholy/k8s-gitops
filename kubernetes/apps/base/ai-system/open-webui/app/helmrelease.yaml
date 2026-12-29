@@ -25,6 +25,23 @@ spec:
     resources:
       requests:
         cpu: 100m
-        memory: 256Mi
+        memory: 1280Mi
       limits:
         memory: 2Gi
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile: { type: RuntimeDefault }
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      capabilities: { drop: ["ALL"] }
+    extraEnvVars:
+      # The default path is in the image, which uid 1000 cannot write. On the volume the key
+      # also survives restarts, so sessions do too.
+      - name: WEBUI_SECRET_KEY_FILE
+        value: /app/backend/data/.webui_secret_key
+      - name: HOME
+        value: /tmp
