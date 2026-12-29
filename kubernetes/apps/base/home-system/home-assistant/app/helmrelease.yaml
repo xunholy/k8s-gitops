@@ -58,7 +58,7 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 512Mi
+                memory: 608Mi
               limits:
                 memory: 2Gi
           code-server:

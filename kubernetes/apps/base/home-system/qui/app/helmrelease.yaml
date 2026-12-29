@@ -48,8 +48,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
+                memory: 568Mi
               limits:
-                memory: 512Mi
+                memory: 1Gi
     service:
       app:
         ports:

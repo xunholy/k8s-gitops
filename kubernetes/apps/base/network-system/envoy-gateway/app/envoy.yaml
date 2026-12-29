@@ -13,6 +13,17 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 3
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              template:
+                spec:
+                  containers:
+                    - name: shutdown-manager
+                      resources:
+                        requests:
+                          memory: 80Mi
         container:
           imageRepository: mirror.gcr.io/envoyproxy/envoy
           resources:
@@ -68,6 +79,17 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 3
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              template:
+                spec:
+                  containers:
+                    - name: shutdown-manager
+                      resources:
+                        requests:
+                          memory: 120Mi
         container:
           imageRepository: mirror.gcr.io/envoyproxy/envoy
           resources:

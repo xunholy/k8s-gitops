@@ -60,10 +60,10 @@ spec:
               capabilities: { drop: ["ALL"] }
             resources:
               requests:
-                cpu: 100m
-                memory: 512Mi
+                cpu: 140m
+                memory: 5Gi
               limits:
-                memory: 4Gi
+                memory: 6Gi
     service:
       app:
         controller: *app
