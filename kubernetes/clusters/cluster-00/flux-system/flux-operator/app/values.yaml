@@ -7,3 +7,6 @@ serviceMonitor:
 web:
   networkPolicy:
     create: false
+resources:
+  requests:
+    memory: 368Mi

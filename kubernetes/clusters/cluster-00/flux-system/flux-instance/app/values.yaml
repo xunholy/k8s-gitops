@@ -137,3 +137,38 @@ instance:
         target:
           kind: Deployment
           name: kustomize-controller
+      - patch: |-
+          - op: replace
+            path: /spec/template/spec/containers/0/resources/requests/memory
+            value: 336Mi
+        target:
+          kind: Deployment
+          name: helm-controller
+      - patch: |-
+          - op: replace
+            path: /spec/template/spec/containers/0/resources/requests/memory
+            value: 208Mi
+        target:
+          kind: Deployment
+          name: kustomize-controller
+      - patch: |-
+          - op: replace
+            path: /spec/template/spec/containers/0/resources/requests/memory
+            value: 120Mi
+        target:
+          kind: Deployment
+          name: notification-controller
+      - patch: |-
+          - op: replace
+            path: /spec/template/spec/containers/0/resources/requests/memory
+            value: 208Mi
+        target:
+          kind: Deployment
+          name: source-controller
+      - patch: |-
+          - op: replace
+            path: /spec/template/spec/containers/0/resources/requests/memory
+            value: 96Mi
+        target:
+          kind: Deployment
+          name: source-watcher
