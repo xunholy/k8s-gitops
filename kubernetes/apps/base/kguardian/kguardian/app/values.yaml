@@ -14,6 +14,13 @@ controller:
   # report.
   nodeChecks:
     enabled: true
+  # Programs the image did not ship. Only reports. Do not set `block` here
+  # before the list has stayed empty for a while.
+  execGuard:
+    mode: audit
+  # Changes to programs, logins, certificates and cron jobs. Only reports.
+  fileChanges:
+    enabled: true
   excludedNamespaces:
     - kguardian
   # #1533: per-container exec inventory and observed capability checks (opt-in
@@ -159,20 +166,32 @@ supplychain:
 
 # SBOMs cataloged on the nodes from the running images. Most images publish no
 # SBOM, so without this they have no vulnerability data (100 of 124 on
-# 2026-12-28). Reserves 512Mi per node, limit 1Gi / 500m. Needs a `catalog` key
+# 2026-12-28). Reserves 512Mi per node, limit 1536Mi / 500m. Needs a `catalog` key
 # in kguardian-broker-auth, added out-of-band like the other keys.
 # Warns whoever applies a workload with unsafe settings (Pod Security Standards,
 # baseline level). The API server does it itself, and nothing is refused.
 admissionPolicies:
   enabled: true
   action: Warn
+  # Also warns about images with an exploited vulnerability or a secret in them.
+  images:
+    enabled: true
+    action: Warn
 
 nodeCatalog:
   enabled: true
-  # TRIAL: the default from kguardian#2219, which this preview chart predates.
-  # Remove with the next chart.
-  epoch: 2
+  # 3 catalogs every image again, now with room for the five that ran out of
+  # memory at 640Mi.
+  epoch: 3
+  # Compares the files of running containers with ClamAV's signatures. Only
+  # reports.
+  malware:
+    enabled: true
   worker:
+    memoryLimit: 1Gi
+    resources:
+      limits:
+        memory: 1536Mi
     # TRIAL pin, remove with the next chart release.
     image:
       tag: pr-2242
