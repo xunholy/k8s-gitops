@@ -103,9 +103,18 @@ frontend:
         users: ["${PRIVATE_EMAIL}"]
         clusters: ["*"]
         assistant: true
+        # Needs the audit key in kguardian-broker-auth, added out-of-band.
+        accessLog: true
   resources:
     requests:
       memory: 136Mi
+
+# The assistant answers only the UI, which checks roles. Without this any pod
+# could ask it. The Secret is created out-of-band and never committed here.
+ai:
+  chat:
+    auth:
+      existingSecret: kguardian-chat-auth
 
 llmBridge:
   # TRIAL pin, remove with the next chart release.
