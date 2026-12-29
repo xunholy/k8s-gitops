@@ -17,7 +17,6 @@ resources:
   - ../../base/network-system
   - ../../base/nginx-ingress
   - ../../base/observability
-  - ../../base/preview-system
   - ../../base/rook-ceph
   - ../../base/security-system
   - ../../base/volsync-system
@@ -50,13 +49,6 @@ resources:
   # - ../../base/game-servers/minecraft-proxy/ks.yaml
   - ../../base/game-servers/minecraft-rcon-web/ks.yaml
   # - ../../base/game-servers/minecraft-router/ks.yaml
-  - ../../base/game-servers/cmangos/ks.yaml
-  - ../../base/game-servers/cmangos-database/ks.yaml
-  - ../../base/game-servers/cmangos-ptr/ks.yaml
-  - ../../base/game-servers/cmangos-realmd/ks.yaml
-  - ../../base/game-servers/adminer/ks.yaml
-  - ../../base/game-servers/azerothcore/ks.yaml
-  - ../../base/game-servers/emberstone-portal/ks.yaml
   - ../../base/game-servers/kick-vision-hub/ks.yaml
   - ../../base/game-servers/arena-platform/ks.yaml
   - ../../base/game-servers/network-policies-game-servers/ks.yaml
@@ -100,7 +92,6 @@ resources:
   # - ../../base/network-system/multus-networks/ks.yaml
   - ../../base/network-system/oauth2-proxy/ks.yaml
   - ../../base/nginx-ingress/nginx-ingress/ks.yaml
-  - ../../base/preview-system/preview-system/ks.yaml
   - ../../base/observability/blackbox-exporter/ks.yaml
   - ../../base/observability/grafana/ks.yaml
   - ../../base/observability/grafana-instance/ks.yaml

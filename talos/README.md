@@ -88,7 +88,7 @@ For each node:
 # 1. Gate: Ceph must be 81 active+clean and every workload Ready.
 kubectl -n rook-ceph exec deploy/rook-ceph-tools -- ceph pg stat
 
-# 2. Drain first. azerothcore-worldserver takes up to 16 min to stop.
+# 2. Drain first. Allow for workloads with long graceful stops.
 kubectl cordon <node>
 kubectl drain <node> --ignore-daemonsets --delete-emptydir-data --timeout=25m
 

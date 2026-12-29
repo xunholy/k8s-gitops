@@ -54,26 +54,6 @@
       automerge: false,
     },
     {
-      // AzerothCore targets MySQL 8.x LTS. MySQL's Innovation track ran 9.0-9.7 then jumped to calendar
-      // versioning (26.7 = 2026), each release short-lived (~3 months support). Constrain the image to the
-      // 8.4 LTS line so Renovate stops proposing Innovation/calendar releases (this rejects #4179, 9.7 -> 26.7).
-      // The live datadir is still on 9.x; the move to 8.4 is a dump-and-reload migration, not an in-place bump,
-      // so no downgrade PR is created (Renovate does not downgrade) until that migration changes the tag by hand.
-      description: "Pin mysql image to the 8.4 LTS line (no Innovation/calendar releases)",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["mysql", "docker.io/library/mysql"],
-      allowedVersions: "/^8\\.4\\./",
-    },
-    {
-      // 12.3 is the MariaDB LTS (EOL 2029-06). 13.x are rolling releases with no patch releases after GA,
-      // so following them means a one-way major upgrade every quarter on the shared live+PTR game DB
-      // (downgrades are unsupported). Nothing cmangos uses needs 13.x. Revisit at the next LTS.
-      description: "Pin mariadb image to the 12.3 LTS line (no rolling releases)",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["mariadb", "docker.io/library/mariadb"],
-      allowedVersions: "/^12\\.3(\\.|$)/",
-    },
-    {
       // Ceph x.1.z tags are release candidates; the stable line starts at x.2.0 (docs.ceph.com/en/latest/releases/general).
       // Rook >= 1.21 only checks the major version, so it would happily roll out an RC. A major is irreversible once
       // require_osd_release moves, so only ever offer stable (x.2+) releases. This rejects #4307 (v21.1.1).
