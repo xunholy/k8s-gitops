@@ -92,6 +92,17 @@ frontend:
   # it sets, for the names in the access log.
   sso:
     userHeader: x-auth-request-email
+  # Only people with a role see anything; anyone else who signs in gets a page
+  # that says so. By address, as oauth2-proxy does not pass groups on. While
+  # oauth2-proxy is down everyone is refused: set enabled to false to get in.
+  roles:
+    enabled: true
+    userinfoUrl: http://oauth2-proxy.network-system.svc.cluster.local/oauth2/userinfo
+    rules:
+      - name: Operator
+        users: ["${PRIVATE_EMAIL}"]
+        clusters: ["*"]
+        assistant: true
   resources:
     requests:
       memory: 136Mi
