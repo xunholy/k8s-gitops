@@ -25,3 +25,6 @@ persistence:
   dataDir:
     enabled: true
     existingClaim: minecraft-bedrock-broadcaster-ceph
+resources:
+  requests:
+    memory: 552Mi

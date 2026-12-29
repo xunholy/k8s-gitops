@@ -24,3 +24,6 @@ persistence:
   dataDir:
     enabled: true
     existingClaim: minecraft-bedrock-ceph
+resources:
+  requests:
+    memory: 552Mi
