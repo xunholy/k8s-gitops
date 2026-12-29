@@ -12,6 +12,8 @@ spec:
     name: minecraft-bedrock-broadcaster
   values:
     fullnameOverride: *app
+    serviceAnnotations:
+      lbipam.cilium.io/ips: ${CLUSTER_LB_MINECRAFT_BEDROCK_BROADCASTER}
   valuesFrom:
     - kind: ConfigMap
       name: minecraft-bedrock-broadcaster-values

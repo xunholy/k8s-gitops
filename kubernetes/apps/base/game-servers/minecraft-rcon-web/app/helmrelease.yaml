@@ -15,3 +15,16 @@ spec:
   valuesFrom:
     - kind: ConfigMap
       name: minecraft-rcon-web-values
+  postRenderers:
+    # The chart has no value for Service annotations.
+    - kustomize:
+        patches:
+          - target:
+              version: v1
+              kind: Service
+              name: minecraft-rcon-web
+            patch: |
+              - op: add
+                path: /metadata/annotations
+                value:
+                  lbipam.cilium.io/ips: ${CLUSTER_LB_MINECRAFT_RCON}
