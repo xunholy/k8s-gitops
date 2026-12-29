@@ -57,6 +57,7 @@ spec:
         type: Recreate
       template:
         spec:
+          automountServiceAccountToken: false
           containers:
             - name: grafana
               env:
@@ -75,6 +76,7 @@ spec:
             runAsGroup: 1000
             fsGroup: 1000
             fsGroupChangePolicy: OnRootMismatch
+            seccompProfile: { type: RuntimeDefault }
           volumes:
             - name: grafana-data
               persistentVolumeClaim:

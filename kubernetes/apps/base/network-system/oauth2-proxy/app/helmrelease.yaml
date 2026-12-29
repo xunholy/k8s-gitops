@@ -18,6 +18,8 @@ spec:
     # Resilience: 2 stateless replicas (cookie session store), spread one-per-node
     # and guarded by a PDB so a node drain/failure can't drop SSO entirely.
     replicaCount: 2
+    serviceAccount:
+      automountServiceAccountToken: false
     podDisruptionBudget:
       enabled: true
       minAvailable: 1
