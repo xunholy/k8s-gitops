@@ -2,7 +2,15 @@ metrics:
   enable: true
   serviceMonitor:
     enabled: true
-providerRegex: ^talos-\d$
+# Node names are talos-<3>-<3>, for example talos-eha-ot0
+providerRegex: ^talos-[a-z0-9]{3}-[a-z0-9]{3}$
+# Kubelets cannot renew serving certificates while DNS is down if this is off.
+# The exact node addresses below take its place.
+bypassDnsResolution: true
+providerIpPrefixes:
+  - 192.168.50.101/32
+  - 192.168.50.102/32
+  - 192.168.50.103/32
 # Approves kubelet serving-cert CSRs; without it a restarted kubelet gets no serving cert and
 # metrics/logs/exec to that node break. The chart has no topologySpreadConstraints value, so use
 # required anti-affinity to keep the two leader-elected replicas on different nodes.
