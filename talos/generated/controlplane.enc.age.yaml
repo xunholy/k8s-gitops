@@ -56,7 +56,7 @@ machine:
     diskSelector:
       size: '>= 1TB'
       model: CT1000BX500SSD1
-    image: factory.talos.dev/installer/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14:v1.14.2
+    image: factory.talos.dev/installer/b629e405f5a20ec93f34868f86e6ab24ded1930f5853d0e130fda300b9283a14:v1.15.0
     wipe: true
   registries: {}
   features:
@@ -223,7 +223,7 @@ cluster:
     # renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
     - https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/experimental-install.yaml
     # renovate: datasource=github-releases depName=prometheus-operator/prometheus-operator
-    - https://github.com/prometheus-operator/prometheus-operator/releases/download/v0.94.0/stripped-down-crds.yaml
+    - https://github.com/prometheus-operator/prometheus-operator/releases/download/v0.96.0/stripped-down-crds.yaml
     # renovate: datasource=github-releases depName=k8snetworkplumbingwg/network-attachment-definition-client
     - https://github.com/k8snetworkplumbingwg/network-attachment-definition-client/raw/refs/tags/v1.7.7/artifacts/networks-crd.yaml
   inlineManifests: []
@@ -279,7 +279,7 @@ content: |
   [plugins."io.containerd.cri.v1.runtime"]
     cdi_spec_dirs = ["/var/cdi/static", "/var/cdi/dynamic"]
     device_ownership_from_security_context = true
-  [metrics]
+  [plugins."io.containerd.server.v1.metrics"]
     address = "0.0.0.0:11234"
 sops:
   age:
