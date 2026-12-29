@@ -10,3 +10,8 @@ spec:
   chartRef:
     kind: OCIRepository
     name: reflector
+  values:
+    podSecurityContext:
+      seccompProfile: { type: RuntimeDefault }
+    securityContext:
+      allowPrivilegeEscalation: false

@@ -15,3 +15,5 @@ spec:
       enabled: true
     serviceMonitor:
       enabled: true
+    podSecurityContext:
+      seccompProfile: { type: RuntimeDefault }

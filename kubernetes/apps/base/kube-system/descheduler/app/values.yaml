@@ -3,6 +3,8 @@ service:
 serviceMonitor:
   enabled: true
 kind: Deployment
+podSecurityContext:
+  seccompProfile: { type: RuntimeDefault }
 leaderElection:
   enabled: true
   leaseDuration: 30s

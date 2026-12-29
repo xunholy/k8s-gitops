@@ -14,3 +14,7 @@ spec:
     controller:
       serviceMonitor:
         create: true
+      podSecurityContext:
+        seccompProfile: { type: RuntimeDefault }
+      securityContext:
+        allowPrivilegeEscalation: false
