@@ -7,6 +7,7 @@ resources:
   - httproute.yaml
   - helmrelease.yaml
   - ocirepository.yaml
+  - secret.yaml
 
 configMapGenerator:
   - name: dex-values

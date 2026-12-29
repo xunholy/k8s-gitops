@@ -3,6 +3,9 @@ image:
   tag: v2.46.1
 env:
   KUBERNETES_POD_namespace: network-system
+envFrom:
+  - secretRef:
+      name: dex-client-secrets
 config:
   issuer: 'https://dex.${CLUSTER_DOMAIN}'
   storage:
@@ -38,7 +41,8 @@ config:
       name: GitHub
       config:
         clientID: '${DEX_GITHUB_CLIENT_ID}'
-        clientSecret: '${DEX_GITHUB_CLIENT_SECRET}'
+        # No braces: dex expands this from its environment, Flux leaves it alone
+        clientSecret: $DEX_GITHUB_CLIENT_SECRET
         redirectURI: 'https://dex.${CLUSTER_DOMAIN}/callback'
         # 'orgs' can be used to map groups from Github
         # https://github.com/coreos/dex/blob/master/Documentation/connectors/github.md
@@ -48,7 +52,7 @@ config:
   staticClients:
     - id: oauth2-proxy
       name: 'oauth2-proxy'
-      secret: '${DEX_OAUTH2_PROXY_SECRET}'
+      secretEnv: DEX_OAUTH2_PROXY_SECRET
       redirectURIs:
         - 'https://alert-manager.${CLUSTER_DOMAIN}/oauth2/callback'
         - 'https://hass.${CLUSTER_DOMAIN}/oauth2/callback'
@@ -59,17 +63,17 @@ config:
         - 'https://sealed-secrets.${CLUSTER_DOMAIN}/oauth2/callback'
     - id: grafana
       name: 'grafana'
-      secret: '${DEX_GRAFANA_SECRET}'
+      secretEnv: DEX_GRAFANA_SECRET
       redirectURIs:
         - 'https://grafana.${CLUSTER_DOMAIN}/login/generic_oauth'
     - id: dex-k8s-authenticator
       name: dex-k8s-authenticator
-      secret: ${DEX_K8S_CLIENT_SECRET}
+      secretEnv: DEX_K8S_CLIENT_SECRET
       redirectURIs:
         - https://login.${CLUSTER_DOMAIN}/callback
     - id: LitmusPortalAuthBackend
       name: 'LitmusPortalAuthBackend'
-      secret: '${DEX_LITMUS_SECRET}'
+      secretEnv: DEX_LITMUS_SECRET
       redirectURIs:
         - '/auth/dex/callback'
         - 'http://localhost:8080/auth/dex/callback' # Included for local testing purposes
