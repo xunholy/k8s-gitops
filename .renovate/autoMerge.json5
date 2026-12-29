@@ -36,10 +36,5 @@
       ignoreTests: true,
       rebaseWhen: "auto",
     },
-    {
-      description: "Disable auto-merge for stateful game-servers apps (manual review required)",
-      matchFileNames: ["kubernetes/apps/base/game-servers/**"],
-      automerge: false,
-    },
   ],
 }
