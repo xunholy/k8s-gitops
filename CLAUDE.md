@@ -12,7 +12,7 @@ This is a Kubernetes GitOps repository for a personal homelab cluster managed wi
 - **GitOps**: FluxCD with Flux Operator for declarative cluster management
 - **Container Runtime**: containerd
 - **Networking**: Cilium CNI (kube-proxy replacement, L2 LoadBalancer IPAM) with Envoy Gateway and kgateway for Gateway API
-- **Storage**: Rook-Ceph, democratic-csi for container-attached storage
+- **Storage**: Rook-Ceph for container-attached storage
 - **Monitoring**: Prometheus, Grafana, Loki, Jaeger, Thanos for observability
 - **Security**: Kyverno, OPA Gatekeeper for policy management, Crowdsec
 - **Chaos Engineering**: Litmus for chaos testing

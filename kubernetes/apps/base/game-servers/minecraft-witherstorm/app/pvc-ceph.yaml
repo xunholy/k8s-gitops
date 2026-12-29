@@ -10,4 +10,4 @@ spec:
   resources:
     requests:
       storage: 5Gi
-  storageClassName: truenas-iscsi-csi
+  storageClassName: ceph-block

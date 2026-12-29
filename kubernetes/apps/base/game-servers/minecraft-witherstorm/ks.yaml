@@ -7,8 +7,6 @@ metadata:
   namespace: game-servers
 spec:
   dependsOn:
-    - name: democratic-csi
-      namespace: democratic-csi
   path: "./apps/base/game-servers/minecraft-witherstorm/app"
   wait: true
   targetNamespace: game-servers

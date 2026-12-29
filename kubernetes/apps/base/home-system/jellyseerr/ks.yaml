@@ -9,8 +9,6 @@ spec:
   path: "./apps/base/home-system/jellyseerr/app"
   wait: false
   dependsOn:
-    - name: democratic-csi
-      namespace: democratic-csi
     - name: onepassword
       namespace: external-secrets
     - name: rook-ceph-cluster

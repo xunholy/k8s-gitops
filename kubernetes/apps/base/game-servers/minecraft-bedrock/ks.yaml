@@ -7,8 +7,6 @@ metadata:
   namespace: game-servers
 spec:
   dependsOn:
-    - name: democratic-csi
-      namespace: democratic-csi
     - name: onepassword
       namespace: external-secrets
     - name: rook-ceph-cluster

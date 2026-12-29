@@ -9,8 +9,6 @@ spec:
   path: "./apps/base/home-system/zigbee2mqtt/app"
   wait: false
   dependsOn:
-    - name: democratic-csi
-      namespace: democratic-csi
     - name: mosquitto
       namespace: home-system
     - name: onepassword
