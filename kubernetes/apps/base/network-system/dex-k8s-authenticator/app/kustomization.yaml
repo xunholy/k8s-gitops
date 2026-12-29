@@ -7,3 +7,4 @@ resources:
   - httproute.yaml
   - clusterrolebinding.yaml
   - helmrelease.yaml
+  - secret.yaml
