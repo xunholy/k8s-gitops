@@ -80,6 +80,9 @@ cephClusterSpec:
         memory: 512Mi
       limits:
         memory: 2Gi
+    mgr-sidecar:
+      requests:
+        memory: 88Mi
     osd:
       # Request matches default osd_memory_target (4 GiB); limit gives headroom for
       # backfill/recovery and bootstrap, where Ceph routinely doubles working set.

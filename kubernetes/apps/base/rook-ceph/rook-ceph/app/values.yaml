@@ -19,6 +19,12 @@ monitoring:
   enabled: true
 resources:
   requests:
-    memory: 128Mi # unchangable
-    cpu: 100m # unchangable
+    memory: 344Mi
+    cpu: 100m
   limits: {}
+ceph-csi-operator:
+  controllerManager:
+    manager:
+      resources:
+        requests:
+          memory: 72Mi
