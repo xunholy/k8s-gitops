@@ -36,7 +36,8 @@ grep -rlZ --include='*.yaml' 'kind: Kustomization' . |
 # - The PR-preview ResourceSet takes its inputs from open GitHub PRs.
 yq -i 'del(.resources[] | select(. == "helmrelease.yaml"))' clusters/cluster-00/flux-system/flux-instance/app/kustomization.yaml
 yq -i 'del(.resources[] | select(. == "helmrelease.yaml"))' clusters/cluster-00/flux-system/flux-operator/app/kustomization.yaml
-grep -rlZ --include='*.yaml' 'type: GitHubPullRequest' apps |
+# There may be none.
+{ grep -rlZ --include='*.yaml' 'type: GitHubPullRequest' apps || true; } |
   while IFS= read -r -d '' provider; do
     yq -i 'del(.resources[] | select(. == "resourceset.yaml"))' "$(dirname "$provider")/kustomization.yaml"
   done
