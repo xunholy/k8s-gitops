@@ -7,6 +7,8 @@ metadata:
   labels:
     grafana.internal/instance: grafana
 spec:
+  # renovate: datasource=docker depName=docker.io/grafana/grafana
+  version: 13.4.1
   config:
     analytics:
       check_for_updates: "false"
@@ -40,8 +42,6 @@ spec:
       news_feed_enabled: "false"
     plugins:
       plugin_admin_enabled: "false"
-    security:
-      angular_support_enabled: "true"
     server:
       enable_gzip: "true"
       root_url: https://grafana.${CLUSTER_DOMAIN}
