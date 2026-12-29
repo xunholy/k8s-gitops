@@ -28,3 +28,11 @@ spec:
                 path: /metadata/annotations
                 value:
                   lbipam.cilium.io/ips: ${CLUSTER_LB_MINECRAFT_RCON}
+          - target:
+              version: v1
+              kind: Deployment
+              name: minecraft-rcon-web
+            patch: |
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false

@@ -31,3 +31,6 @@ spec:
               - op: add
                 path: /spec/template/spec/hostNetwork
                 value: true
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false
