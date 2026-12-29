@@ -93,6 +93,10 @@ spec:
         for: 30m
     alertmanager:
       alertmanagerSpec:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 200Mi
         # Same class as Prometheus: alerting must survive the node-pressure events it exists to report.
         priorityClassName: platform-cluster-critical
         alertmanagerConfiguration:
@@ -150,8 +154,9 @@ spec:
         resources:
           requests:
             cpu: 100m
+            memory: 2304Mi
           limits:
-            memory: 2000Mi
+            memory: 3Gi
     additionalPrometheusRulesMap:
       etcd-fragmentation:
         groups:
@@ -217,8 +222,22 @@ spec:
                 for: 1m
                 labels:
                   severity: info
+    prometheusOperator:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 120Mi
+      prometheusConfigReloader:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
     prometheus-node-exporter:
       fullnameOverride: node-exporter
+      resources:
+        requests:
+          cpu: 10m
+          memory: 40Mi
       # Override the chart's default filesystem mount-points-exclude so CSI PVC
       # mounts under /var/lib/kubelet/pods/ ARE scraped. The upstream default
       # excludes ALL of /var/lib/kubelet, which left node_filesystem_readonly
@@ -284,8 +303,8 @@ spec:
               readOnly: true
           resources:
             requests:
-              cpu: 5m
-              memory: 16Mi
+              cpu: 10m
+              memory: 32Mi
             limits:
               memory: 32Mi
     kube-state-metrics:

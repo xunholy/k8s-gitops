@@ -70,6 +70,12 @@ spec:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
                 capabilities: { drop: ["ALL"] }
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 456Mi
+                limits:
+                  memory: 1Gi
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000

@@ -45,12 +45,26 @@ hubble:
         prometheus: kube-prometheus
   ui:
     enabled: true
+    backend:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 80Mi
+    frontend:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
     PodDisruptionBudget:
       enabled: true
       minAvailable: 1
       unhealthyPodEvictionPolicy: AlwaysAllow
   relay:
     enabled: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 80Mi
     PodDisruptionBudget:
       enabled: true
       minAvailable: 1
@@ -71,6 +85,10 @@ loadBalancer:
 localRedirectPolicies:
   enabled: true
 operator:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 280Mi
   priorityClassName: system-cluster-critical
   PodDisruptionBudget:
     enabled: true

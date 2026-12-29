@@ -35,6 +35,9 @@ controller:
   runtimeInventory:
     mode: exec
     capabilities: true
+  resources:
+    requests:
+      memory: 296Mi
 
 broker:
   # TRIAL pin, remove with the next chart release.
@@ -89,6 +92,9 @@ frontend:
   # it sets, for the names in the access log.
   sso:
     userHeader: x-auth-request-email
+  resources:
+    requests:
+      memory: 136Mi
 
 llmBridge:
   # TRIAL pin, remove with the next chart release.
@@ -142,12 +148,18 @@ evaluator:
   # ApplicationSecurityProfile status is opt-in; its CRD is a release resource.
   applicationSecurityProfiles:
     enabled: true
+  resources:
+    requests:
+      memory: 72Mi
 
 # #1533 supply chain: vulnerabilities from registry SBOMs matched with Grype,
 # plus cosign/Sigstore signer discovery. Report-only. Trivy Operator is not
 # installed on this cluster, so that source is off.
 supplychain:
   enabled: true
+  resources:
+    requests:
+      memory: 208Mi
   # TRIAL pin, remove with the next chart release.
   image:
     tag: pr-2242
@@ -165,6 +177,8 @@ supplychain:
       size: 12Gi
     resources:
       requests:
+        cpu: 85m
+        memory: 376Mi
         ephemeral-storage: 9Gi
       limits:
         ephemeral-storage: 13Gi
@@ -177,7 +191,7 @@ supplychain:
 
 # SBOMs cataloged on the nodes from the running images. Most images publish no
 # SBOM, so without this they have no vulnerability data (100 of 124 on
-# 2026-12-28). Reserves 512Mi per node, limit 1536Mi / 500m. Needs a `catalog` key
+# 2026-12-28). Reserves 1792Mi per node, limit 2Gi / 500m. Needs a `catalog` key
 # in kguardian-broker-auth, added out-of-band like the other keys.
 # Warns whoever applies a workload with unsafe settings (Pod Security Standards,
 # baseline level). The API server does it itself, and nothing is refused.
@@ -201,8 +215,10 @@ nodeCatalog:
   worker:
     memoryLimit: 1Gi
     resources:
+      requests:
+        memory: 1792Mi
       limits:
-        memory: 1536Mi
+        memory: 2Gi
     # TRIAL pin, remove with the next chart release.
     image:
       tag: pr-2242
@@ -225,7 +241,7 @@ database:
       memory: 1Gi
     requests:
       cpu: "2"
-      memory: 512Mi
+      memory: 832Mi
 
 # Chart 1.23.0: compute gauges default on (cgroup files only). The scheduler
 # contention probe (blame) is opt-in; enabled here after measuring 5-23m CPU
