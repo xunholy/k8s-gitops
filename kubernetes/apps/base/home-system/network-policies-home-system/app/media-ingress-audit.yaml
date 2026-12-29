@@ -27,7 +27,6 @@ spec:
           - prowlarr
           - bazarr
           - sabnzbd
-          - autobrr
           - jellyseerr
           - recyclarr
           - qui

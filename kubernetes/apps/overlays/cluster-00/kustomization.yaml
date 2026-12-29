@@ -49,7 +49,6 @@ resources:
   - ../../base/game-servers/kick-vision-hub/ks.yaml
   - ../../base/game-servers/arena-platform/ks.yaml
   - ../../base/game-servers/network-policies-game-servers/ks.yaml
-  - ../../base/home-system/autobrr/ks.yaml
   - ../../base/home-system/bazarr/ks.yaml
   # - ../../base/home-system/emqx/ks.yaml
   - ../../base/home-system/home-assistant/ks.yaml
