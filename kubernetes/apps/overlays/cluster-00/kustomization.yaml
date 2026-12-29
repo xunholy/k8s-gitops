@@ -7,7 +7,6 @@ resources:
   - ../../base/actions-runner-system
   - ../../base/ai-system
   - ../../base/crossplane-system
-  - ../../base/democratic-csi
   - ../../base/development
   - ../../base/external-secrets
   - ../../base/game-servers
@@ -32,7 +31,6 @@ resources:
   - ../../base/ai-system/open-webui/ks.yaml
   # - ../../base/crossplane-system/crossplane/ks.yaml
   # - ../../base/crossplane-system/crossplane-providers/ks.yaml
-  - ../../base/democratic-csi/democratic-csi/ks.yaml
   # - ../../base/development/backstage/ks.yaml
   - ../../base/development/open-feature-operator/ks.yaml
   - ../../base/external-secrets/external-secrets/ks.yaml
