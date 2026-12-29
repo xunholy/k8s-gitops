@@ -29,7 +29,6 @@ resources:
   # - ../../base/ai-system/kmcp/ks.yaml
   # - ../../base/ai-system/kmcp-crds/ks.yaml
   - ../../base/ai-system/hermes/ks.yaml
-  - ../../base/ai-system/n8n/ks.yaml
   - ../../base/ai-system/open-webui/ks.yaml
   # - ../../base/crossplane-system/crossplane/ks.yaml
   # - ../../base/crossplane-system/crossplane-providers/ks.yaml

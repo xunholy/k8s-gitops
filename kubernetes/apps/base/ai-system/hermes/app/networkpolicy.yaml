@@ -1,9 +1,9 @@
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/networking.k8s.io/networkpolicy_v1.json
 # Hermes runs shell commands for the agent, so it gets the internet and nothing else in the
-# cluster: DNS, plus n8n next door. Private ranges are excluded from the internet
+# cluster: DNS. Private ranges are excluded from the internet
 # rule, which keeps it off the LAN, the node IPs and the kube-apiserver. Inbound: the envoy
-# gateways and other ai-system apps (Open WebUI, n8n) on the API port. The kubelet's probes
+# gateways and other ai-system apps (Open WebUI) on the API port. The kubelet's probes
 # come from the host, which Cilium always allows.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -41,12 +41,6 @@ spec:
       ports:
         - { protocol: UDP, port: 53 }
         - { protocol: TCP, port: 53 }
-    - to:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: n8n
-      ports:
-        - { protocol: TCP, port: 5678 }
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0
