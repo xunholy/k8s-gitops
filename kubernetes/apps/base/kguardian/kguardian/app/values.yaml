@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:d237ffe975d48f8beefd22478d1c85a6d44e993e30024a3f8d5ea64be3da0281"
+    tag: pr-2306
+    sha: "sha256:44cfcd2a36e6c0a53f89db0b7584ab54826be7be1d8d4efdec34f998323a1da7"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -42,14 +42,17 @@ controller:
 broker:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:890638bef2807cfc2411ac8d8abc1f00572ccefda34a383c263d05ae3e0e9324"
+    tag: pr-2306
+    sha: "sha256:a52fdad6fab96891f6896e0c889f8e66b23c985b56c39a9ea28c1a4a795a90ac"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
   auth:
     enabled: true
     existingSecret: kguardian-broker-auth
+    # Counts what an agent writes about another node; refuses nothing.
+    nodeIdentity:
+      enabled: true
   # Who viewed or exported a report, or was refused. Read it with
   # `kubectl kguardian access-log` and the admin token.
   accessLog:
@@ -89,8 +92,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:3f4456055dd12893f509d44f4c883f1b0e0e5128b0a72e01e3b06e6545259d6a"
+    tag: pr-2306
+    sha: "sha256:26618d531609d03b9fad6fa14712778d1671f2cc3f79f8bbe243feb16f990208"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -127,8 +130,8 @@ ai:
 llmBridge:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:7423687bfe2e4bdca18d6b506c0ccf7bcb894e827e0022728c7115ea160f6224"
+    tag: pr-2306
+    sha: "sha256:ef9d38f3c7548314f5e5e8ef05eba4943d593a83c831b45d99edabacde506a9f"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
@@ -154,8 +157,8 @@ llmBridge:
 evaluator:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:235d39e1d07a772bcf86ba1936f30666a9100e8b07401158b5e5525f4312fb34"
+    tag: pr-2306
+    sha: "sha256:cb61b17712f73ce054be9243cf553a21511abf04deefc91a776fb0d620e22b7c"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
@@ -190,8 +193,8 @@ supplychain:
       memory: 208Mi
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2289
-    sha: "sha256:16424684fc1ab59728fc58c2bc23dac51784b140ae54b59658b6630331dc846b"
+    tag: pr-2306
+    sha: "sha256:dfb265657bd7c3ffa6dacfaebe70177dc47cbf12b03ba89f525afc3d2ce061aa"
   sources:
     trivyOperator:
       enabled: false
@@ -201,8 +204,8 @@ supplychain:
     enabled: true
     # TRIAL pin, remove with the next chart release.
     image:
-      tag: pr-2289
-      sha: "sha256:b9e9b753977c1ff31adcd26456d89ca7605407ed4518f512c8083c66d3e36b5d"
+      tag: pr-2306
+      sha: "sha256:0f152d96c7caa161457cacf047333e1a95cd63368752dc5d04efd8b97a7a0b1c"
     # A refresh holds two 4 GB databases; 8Gi got the pod evicted
     # (kguardian#2217). Remove with the next chart release.
     persistence:
@@ -253,8 +256,8 @@ nodeCatalog:
         memory: 2Gi
     # TRIAL pin, remove with the next chart release.
     image:
-      tag: pr-2289
-      sha: "sha256:ba4e601a1facf76561bf22f0d7928e3e734eeae635c639708a3347d6550b24de"
+      tag: pr-2306
+      sha: "sha256:00eae2f4db9b48c6229feaa90519568818f12ea576e70608a989e107fe9779d0"
   # Vulnerabilities in the nodes' own software. Adds a 500Mi emptyDir.
   nodePackages: true
 
