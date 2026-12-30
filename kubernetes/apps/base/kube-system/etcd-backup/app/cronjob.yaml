@@ -1,0 +1,121 @@
+---
+# Daily etcd snapshot, encrypted with the cluster's age key and kept on the NAS.
+# To restore, see "Rebuild the cluster" in talos/README.md.
+#
+# $$ escapes are for Flux post-build substitution.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: etcd-backup
+  namespace: kube-system
+spec:
+  schedule: "0 1 * * *"
+  timeZone: ${CLUSTER_TIMEZONE}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          nodeSelector:
+            node-role.kubernetes.io/control-plane: ""
+          tolerations:
+            - key: node-role.kubernetes.io/control-plane
+              operator: Exists
+              effect: NoSchedule
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: snapshot
+              image: ghcr.io/siderolabs/talosctl:v1.15.0@sha256:b11cfd5c80686481e074072dfa07c4588336285be0de42dde7e67f047f857533
+              args:
+                - --endpoints=$(NODE_IP)
+                - --nodes=$(NODE_IP)
+                - etcd
+                - snapshot
+                - /work/etcd.db
+              env:
+                - name: NODE_IP
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: status.hostIP
+              securityContext: &securityContext
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources: &resources
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  memory: 512Mi
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: talos
+                  mountPath: /var/run/secrets/talos.dev
+                  readOnly: true
+          containers:
+            - name: encrypt
+              image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+              env:
+                - name: AGE_VERSION
+                  value: v1.4.0
+                - name: AGE_SHA256
+                  value: 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
+                # Public key only: this job can lock backups but not open them.
+                - name: AGE_RECIPIENT
+                  value: age19gj66fq5v2veu940ftyj4pkw0w5tgxgddlyqnd00pnjzyndevurqx70g4t
+                - name: KEEP
+                  value: "3"
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -euo pipefail
+                  cd /work
+                  curl -fsSL --retry 5 --retry-all-errors -o age.tar.gz \
+                    "https://github.com/FiloSottile/age/releases/download/$${AGE_VERSION}/age-$${AGE_VERSION}-linux-amd64.tar.gz"
+                  echo "$${AGE_SHA256}  age.tar.gz" | sha256sum -c -
+                  tar -xzf age.tar.gz age/age
+
+                  out="/backup/etcd-$$(date -u +%Y%m%d-%H%M%S).db.gz.age"
+                  # Write to a temp name so a failed run never counts as a backup.
+                  gzip -c etcd.db | ./age/age -r "$${AGE_RECIPIENT}" -o "$${out}.partial"
+                  mv "$${out}.partial" "$${out}"
+
+                  rm -f /backup/etcd-*.partial
+                  # Names sort by date. Only files this job made are ever removed.
+                  ls -1r /backup/etcd-*.db.gz.age | tail -n +$$((KEEP + 1)) | xargs -r rm -f --
+                  ls -lh /backup
+              securityContext: *securityContext
+              resources: *resources
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: backup
+                  mountPath: /backup
+          volumes:
+            - name: work
+              emptyDir:
+                sizeLimit: 3Gi
+            - name: talos
+              secret:
+                secretName: etcd-backup
+                defaultMode: 0440
+            - name: backup
+              nfs:
+                server: ${CLUSTER_NFS_SERVER}
+                path: /mnt/tank/k8s/nfs

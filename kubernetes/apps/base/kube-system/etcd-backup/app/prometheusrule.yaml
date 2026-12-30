@@ -1,0 +1,19 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: etcd-backup
+  namespace: kube-system
+spec:
+  groups:
+    - name: etcd-backup
+      rules:
+        - alert: EtcdBackupStale
+          expr: |
+            time() - max(kube_cronjob_status_last_successful_time{namespace="kube-system", cronjob="etcd-backup"}) > 36 * 3600
+              or absent(kube_cronjob_info{namespace="kube-system", cronjob="etcd-backup"})
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: No etcd backup has succeeded in the last 36 hours

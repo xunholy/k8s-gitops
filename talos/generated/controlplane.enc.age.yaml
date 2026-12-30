@@ -73,6 +73,7 @@ machine:
       allowedRoles:
         - os:reader
         - os:admin
+        - os:etcd:backup
       allowedKubernetesNamespaces:
         - kube-system
         - actions-runner-system

@@ -1,0 +1,7 @@
+# Lets the etcd-backup CronJob in kube-system take snapshots. This role can do nothing else,
+# but a snapshot contains every Secret in the cluster.
+machine:
+  features:
+    kubernetesTalosAPIAccess:
+      allowedRoles:
+        - os:etcd:backup

@@ -69,6 +69,7 @@ resources:
   - ../../base/kguardian/kguardian/ks.yaml
   - ../../base/kube-system/cilium/ks.yaml
   - ../../base/kube-system/descheduler/ks.yaml
+  - ../../base/kube-system/etcd-backup/ks.yaml
   - ../../base/kube-system/keda/ks.yaml
   - ../../base/kube-system/kubelet-csr-approver/ks.yaml
   - ../../base/kube-system/metrics-server/ks.yaml

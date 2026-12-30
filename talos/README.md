@@ -68,9 +68,11 @@ the addresses in the table; they come from DHCP reservations on the router.
    rm /dev/shm/controlplane.yaml
    ```
 
-2. Start etcd on one node only. Restore the latest snapshot if there is one:
+2. Start etcd on one node only. Restore the latest snapshot if there is one. The last three
+   daily snapshots are on the NAS in `/mnt/tank/k8s/nfs`:
 
    ```bash
+   age -d -i ~/.config/sops/age/keys.txt etcd-<date>.db.gz.age | gunzip > etcd.db
    talosctl -n 192.168.50.101 bootstrap --recover-from=./etcd.db   # from a snapshot
    talosctl -n 192.168.50.101 bootstrap                            # or empty
    talosctl -n 192.168.50.101 kubeconfig --force
