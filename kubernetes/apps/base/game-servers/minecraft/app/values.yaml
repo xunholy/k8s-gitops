@@ -3,11 +3,15 @@ extraEnv:
   # Force IPv4 stack to fix RCON connectivity issues
   JVM_OPTS: "-Djava.net.preferIPv4Stack=true"
 
+image:
+  tag: 2026.12.2@sha256:1c0beee366897125d47c1de222c2da5f108eaadd371a29a6a6da3fab5718d956
+
 minecraftServer:
   serverName: Wildfire Minecraft Server
   eula: "TRUE"
   type: PAPER
-  version: LATEST
+  # Pinned so a restart cannot upgrade the world. Paper builds within 26.3 still update.
+  version: "26.3"
   # REQUIRED: Must use for spigot plugins that are listed as available via external sites
   pluginUrls:
     - https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
