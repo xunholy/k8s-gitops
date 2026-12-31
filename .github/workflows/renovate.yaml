@@ -47,6 +47,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
+# Renovate works through the app token below.
+permissions:
+  contents: read
+
 jobs:
   renovate:
     name: Renovate

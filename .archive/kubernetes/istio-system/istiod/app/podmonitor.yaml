@@ -11,7 +11,7 @@ metadata:
 spec:
   selector:
     matchExpressions:
-    - {key: istio-prometheus-ignore, operator: DoesNotExist}
+    - { key: istio-prometheus-ignore, operator: DoesNotExist }
   namespaceSelector:
     any: true
   jobLabel: envoy-stats
@@ -61,7 +61,7 @@ spec:
   targetLabels: [app]
   selector:
     matchExpressions:
-    - {key: istio, operator: In, values: [pilot]}
+    - { key: istio, operator: In, values: [pilot] }
   namespaceSelector:
     any: true
   endpoints:
