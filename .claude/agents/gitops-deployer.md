@@ -31,9 +31,8 @@ When deploying a new application:
 2. **System Categories**
    - `kube-system`: Core Kubernetes components
    - `network-system`: Networking (cert-manager, external-dns, ingress)
-   - `observability`: Monitoring stack (Prometheus, Grafana, Loki, Thanos)
-   - `security-system`: Security (Kyverno, Falco, Gatekeeper)
-   - `istio-system` & `istio-ingress`: Service mesh
+   - `observability`: Monitoring stack (Prometheus, Alertmanager, Grafana)
+   - `kguardian`: Runtime visibility and network policies
    - `home-system`: Home automation & media apps
    - `rook-ceph`: Storage cluster
    - `database`: Database workloads

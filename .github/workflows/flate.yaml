@@ -29,6 +29,7 @@ jobs:
   render:
     name: Flate - Render
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       diff: ${{ steps.diff.outputs.diff }}
     steps:
@@ -92,6 +93,7 @@ jobs:
     needs: render
     name: Flate - Comment
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Generate Token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0

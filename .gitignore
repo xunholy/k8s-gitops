@@ -64,6 +64,9 @@ hacks/**
 # Ignore crossplane packages that have been built locally
 *.xpkg
 
+# Ignore Claude Code runtime state
+.claude/scheduled_tasks.lock
+
 # Ignore Kubernetes configs
 kubeconfig
 

@@ -60,7 +60,7 @@ As the GitOps Deployer agent:
 
 Deploy Grafana Mimir to the observability namespace.
 - Use official Grafana OCI Helm chart
-- Configure S3 backend (use existing thanos bucket)
+- Configure S3 backend (create a new bucket)
 - Enable distributed mode with 3 replicas
 - Create SOPS-encrypted secret for S3 credentials
 ```
@@ -107,7 +107,7 @@ Focus on secret management, pod security standards, and RBAC.
 As the Dependency Mapper agent:
 
 Map the complete dependency chain for all applications in the
-istio-system and istio-ingress namespaces.
+home-system namespace.
 ```
 
 **Expected Output:**
