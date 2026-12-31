@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/xunholy/kick-vision-hub
-              tag: c01cd1bdc4330278c4f6361eddcf6cd8d06ca371
+              tag: c01cd1bdc4330278c4f6361eddcf6cd8d06ca371@sha256:ec0b03e314cc30492aacfc3a2c9eb5ded749f8d634598915e42d20f31ed415ea
             env:
               TZ: ${CLUSTER_TIMEZONE}
               KV_HUB_ROOT: /data

@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/xunholy/dex-k8s-authenticator
-              tag: 9e61a68b98fc980275a966137927b79e0d575103
+              tag: 9e61a68b98fc980275a966137927b79e0d575103@sha256:5c498ccf5053101300effadf3c736641d1dc03afaa979e9fbfbc0e2ecb7b8c35
             probes:
               liveness: &probes
                 enabled: true

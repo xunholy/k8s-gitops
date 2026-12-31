@@ -1,12 +1,13 @@
 image:
   repository: itzg/minecraft-bedrock-server
-  tag: latest
+  tag: 2026.12.3@sha256:5b7dc865d8fd767aa583c6e9ae3c9973af17e845a844853a10ca13d54889c65c
 minecraftServer:
   serverName: Bedrock Broadcaster Server
   levelName: Broadcaster
   serverPort: 19135
   eula: "TRUE"
-  version: LATEST
+  # Pinned so a restart cannot upgrade the world. Raise it when players update their game.
+  version: 1.26.71.1
   difficulty: peaceful
   maxPlayers: 10
   gameMode: survival
