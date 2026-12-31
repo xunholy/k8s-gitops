@@ -97,8 +97,13 @@ mkdir -p "$dir"
 [tasks."talos:config"]
 description = "Decrypt the talosconfig in git to ~/.talos/config"
 run = '''
+umask 077
 mkdir -p "$HOME/.talos"
-sops -d talos/generated/talosconfig.enc.age.yaml > "$HOME/.talos/config"
+# Written to a temporary file first, so a failed decrypt keeps the current login.
+tmp=$(mktemp "$HOME/.talos/config.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+sops -d talos/generated/talosconfig.enc.age.yaml > "$tmp"
+mv -f "$tmp" "$HOME/.talos/config"
 '''
 
 [tasks."talos:renew"]
