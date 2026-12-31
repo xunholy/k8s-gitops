@@ -4,12 +4,14 @@
 # by digest silently held broker/frontend/llm-bridge on 1.24.0-era images through the
 # chart 1.25.0 upgrade (2026-09-17), and Renovate cannot see these blocks anyway
 # (no `repository:` key), so they never got a bump PR. Only postgres stays pinned.
-# Exception: the pins marked TRIAL below, for the preview chart in ocirepository.yaml.
+license:
+  # Enterprise license key (minted offline, Ed25519-signed). Without it the
+  # cluster-protection features still run; the enterprise features enabled below
+  # (UI-made roles, access-log audit view, exception approval) need it. The
+  # Secret is created out-of-band like kguardian-secrets and never committed here.
+  existingSecret: kguardian-license
+
 controller:
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2331
-    sha: "sha256:1aec52246bb54462e4b589ccf4f96c12a381b462f64c3d96955b64890860dfa9"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -44,10 +46,6 @@ broker:
   # compliance report.
   compliance:
     selfApproval: true
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2334
-    sha: "sha256:b1df57c94bb366f58e15d092f8d2062b90bd07f19fad16093e65a77feed43f8f"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -94,10 +92,6 @@ syscalls:
   captureLevel: full
 
 frontend:
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2334
-    sha: "sha256:d2995f9157b44bb8d9fad03fc0f1c88d0980646c4589928e247462601900c4ff"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -133,10 +127,6 @@ ai:
       existingSecret: kguardian-chat-auth
 
 llmBridge:
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2333
-    sha: "sha256:507791a08033fa43829f815144dfb940c47942a5e9c245f935ccaa69d15de4a5"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
@@ -160,10 +150,6 @@ llmBridge:
 # flows that *would* be denied (and that are explicitly allowed) without
 # blocking traffic. Surfaces in the frontend's "Audit" panel.
 evaluator:
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2332
-    sha: "sha256:100867deb165afedafd6463a6307000602a35cd34f2bb25cc04ce80390828e52"
   # What each workload's ServiceAccount may do (profile `rbac`). Needs an `rbac`
   # key in kguardian-broker-auth, added out-of-band like the other keys.
   rbacInventory:
@@ -196,10 +182,6 @@ supplychain:
   resources:
     requests:
       memory: 208Mi
-  # TRIAL pin, remove with the next chart release.
-  image:
-    tag: pr-2328
-    sha: "sha256:34dae0b8a1ac866366aaf6661261515cb152bc9017f6f470e2a9cea10b02e0ba"
   sources:
     trivyOperator:
       enabled: false
@@ -207,14 +189,6 @@ supplychain:
       enabled: true
   grype:
     enabled: true
-    # TRIAL pin, remove with the next chart release.
-    image:
-      tag: pr-2328
-      sha: "sha256:ac70ce50ef7e607207dcd7a31deb29853b2cef4acbe87eef107be9719c39b283"
-    # A refresh holds two 4 GB databases; 8Gi got the pod evicted
-    # (kguardian#2217). Remove with the next chart release.
-    persistence:
-      size: 12Gi
     resources:
       requests:
         cpu: 85m
@@ -259,10 +233,6 @@ nodeCatalog:
         memory: 1792Mi
       limits:
         memory: 2Gi
-    # TRIAL pin, remove with the next chart release.
-    image:
-      tag: pr-2328
-      sha: "sha256:e4cd4f9a9ecbed0ad42783f597b8b99dfe976a3c0c06b87e096d198412c6f67a"
   # Vulnerabilities in the nodes' own software. Adds a 500Mi emptyDir.
   nodePackages: true
 
