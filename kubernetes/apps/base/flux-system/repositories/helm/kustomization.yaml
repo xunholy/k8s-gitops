@@ -5,11 +5,6 @@ kind: Kustomization
 namespace: flux-system
 
 resources:
-  - backstage-charts.yaml
   - ceph-csi-operator-charts.yaml
-  - crowdsec-charts.yaml
   - fairwinds-charts.yaml
-  - gatekeeper-charts.yaml
-  - ingress-nginx-chart.yaml
-  - loft-charts.yaml
   - fluxcd-kustomize-mutating-webhook-chart.yaml
