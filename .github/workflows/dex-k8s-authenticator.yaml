@@ -11,7 +11,9 @@ on:
       - .github/workflows/dex-k8s-authenticator.yaml
       - kubernetes/apps/base/network-system/dex-k8s-authenticator/app/resources/**
 
-permissions: write-all
+permissions:
+  contents: read
+  packages: write
 
 env:
   IMAGE: ghcr.io/xunholy/dex-k8s-authenticator
