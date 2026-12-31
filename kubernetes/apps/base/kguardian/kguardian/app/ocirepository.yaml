@@ -23,8 +23,8 @@ spec:
     # detection (compute.* values, read-only /sys/fs/cgroup mount, broker
     # thresholds/retention); autoscaling.enabled is now refused at
     # template time (not set here). Image versions pinned in app/values.yaml.
-    # TRIAL: preview chart of kguardian#2328 (compliance report and history,
+    # TRIAL: preview chart of kguardian#2332 (compliance report and history,
     # network policy checks, access log, node checks, node packages, secrets in ConfigMaps and images, admission warnings, roles, file changes, malware signatures, outside access, attack paths, DNS names). Move to the next release and
     # drop the image pins in values.yaml when it is out.
-    tag: 1.29.2-pr2328
+    tag: 1.29.2-pr2332
   url: oci://ghcr.io/kguardian-dev/charts/kguardian
