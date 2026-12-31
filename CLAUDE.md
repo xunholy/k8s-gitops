@@ -46,8 +46,7 @@ This is a Kubernetes GitOps repository for a personal homelab cluster managed wi
 │   ├── integrations/                 # Cilium, cert-approver integrations
 │   └── patches/                      # iSCSI, metrics patches
 ├── terraform/                        # Infrastructure as Code
-│   ├── cloudflare/                   # Cloudflare DNS/CDN configuration
-│   └── gcp/                          # GCP KMS, Thanos storage, Velero backups
+│   └── gcp/                          # GCP KMS; unused Thanos and Velero buckets
 ├── mise.toml                         # Pinned CLI versions and tasks
 └── docs/                             # Documentation
 ```
