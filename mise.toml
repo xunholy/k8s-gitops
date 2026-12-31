@@ -7,6 +7,7 @@ lockfile = true
 age = "1.4.0"
 flux2 = "2.10.2"
 helm = "4.3.3"
+"github:databus23/helm-diff" = "3.15.16"
 "aqua:helmfile/helmfile" = "1.10.0"
 jq = "1.8.2"
 # kubectl and talosctl follow the cluster: bump them with the cluster upgrade.
@@ -25,8 +26,6 @@ ROOT_DIR = "{{ config_root }}"
 CLUSTER_ID = "{{ get_env(name='CLUSTER_ID', default='cluster-00') }}"
 # Kept apart from ~/.local/share/helm so the plugins always suit the Helm version above.
 HELM_PLUGINS = "{{ config_root }}/.mise/helm-plugins"
-# renovate: datasource=github-releases depName=databus23/helm-diff
-HELM_DIFF_VERSION="v3.15.16"
 
 [task_config]
 shell = "bash -euo pipefail -c"
@@ -36,13 +35,13 @@ description = "Run yamllint, e.g. mise run lint --no-warnings"
 run = "yamllint -c .yamllint.yaml ."
 
 [tasks."fluxcd:setup"]
-description = "Install the helm-diff plugin Helmfile needs"
+description = "Link the pinned helm-diff plugin into the repo's Helm plugin directory"
 run = '''
-installed=$(helm plugin list | awk '$1 == "diff" { print $2 }')
-if [ "v$installed" != "$HELM_DIFF_VERSION" ]; then
-  [ -z "$installed" ] || helm plugin uninstall diff
-  helm plugin install https://github.com/databus23/helm-diff --version "$HELM_DIFF_VERSION" --verify=false
-fi
+# mise downloads the plugin and checks it against mise.lock; Helm only needs to find it.
+plugin=$(dirname "$(find "$(mise where github:databus23/helm-diff)" -name plugin.yaml | head -n 1)")
+mkdir -p "$HELM_PLUGINS"
+ln -sfn "$plugin" "$HELM_PLUGINS/helm-diff"
+helm plugin list | grep -q '^diff'
 '''
 
 [tasks."fluxcd:bootstrap"]

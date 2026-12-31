@@ -71,6 +71,28 @@ url = "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_dar
 url_api = "https://api.github.com/repos/fluxcd/flux2/releases/assets/860545793"
 provenance = "cosign"
 
+[[tools."github:databus23/helm-diff"]]
+version = "3.15.16"
+backend = "github:databus23/helm-diff"
+specifiers = ["3.15.16"]
+
+[tools."github:databus23/helm-diff"."platforms.linux-arm64"]
+checksum = "sha256:2459d44b46d628e70de79cc3cbf70788f1e97aef6924398628f44452b1245e9b"
+checksum_source = "mise-versions"
+url = "https://github.com/databus23/helm-diff/releases/download/v3.15.16/helm-diff-linux-arm64.tgz"
+url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/831804155"
+
+[tools."github:databus23/helm-diff"."platforms.linux-x64"]
+checksum = "sha256:41396f43a9cbd78831d72cd28f30e828a2d8f158d0c9c1acacfe1bafbaeb703f"
+url = "https://github.com/databus23/helm-diff/releases/download/v3.15.16/helm-diff-linux-amd64.tgz"
+url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/831804086"
+
+[tools."github:databus23/helm-diff"."platforms.macos-arm64"]
+checksum = "sha256:60a0f6db457daa44858f7b84596878f0643f423fce6b5a4e5a7deb4971997875"
+checksum_source = "mise-versions"
+url = "https://github.com/databus23/helm-diff/releases/download/v3.15.16/helm-diff-macos-arm64.tgz"
+url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/831804238"
+
 [[tools.helm]]
 version = "4.3.3"
 backend = "aqua:helm/helm"
