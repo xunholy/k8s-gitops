@@ -9,7 +9,7 @@ controller:
   # TRIAL pin, remove with the next chart release.
   image:
     tag: pr-2314
-    sha: "sha256:bdae9a8fa01ed9b9c42c4016896e40a7544b56ed78c9a11db8c8728770b37b9a"
+    sha: "sha256:ba0f0bbd5742f60571127d611a670d5c5995c300e24e1c61dec04a4183fabc40"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
