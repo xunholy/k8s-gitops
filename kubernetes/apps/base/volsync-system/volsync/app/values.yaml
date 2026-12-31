@@ -1,7 +1,7 @@
 fullnameOverride: volsync # Required for volsync-perfectra1n fork
 image: &image
   repository: ghcr.io/perfectra1n/volsync
-  tag: v0.17.11
+  tag: v0.17.11@sha256:79674d3c48685e21cadaac8e0afd14268130a0a51a10c41a9dd65096c1434a0f
 kopia: *image
 rclone: *image
 restic: *image

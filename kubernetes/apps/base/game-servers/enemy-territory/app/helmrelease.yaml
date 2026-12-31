@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: xunholy/enemy-territory
-              tag: sha-33fad6a
+              tag: sha-33fad6a@sha256:fcb31958593405e1060ada7c7fd90079f65b9be266f384c940be600ffbe0f02f
             env:
               FS_HOMEPATH: /config
             args:

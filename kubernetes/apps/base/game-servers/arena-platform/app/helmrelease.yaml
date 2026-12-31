@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/xunholy/arena-platform
-              tag: 0.8.3
+              tag: 0.8.3@sha256:5b6d8d575fbe17116d42d455fe0b51d340befc3b95769fb20e21e33aedd3ed61
             env:
               TZ: ${CLUSTER_TIMEZONE}
               PORT: "8787"
