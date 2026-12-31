@@ -11,9 +11,20 @@ sonarr:
       type: series
     quality_profiles:
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+        # Leaves room for the -5000 below; -10000 formats are still rejected.
+        min_format_score: -5000
         reset_unmatched_scores:
           enabled: true
+    custom_format_groups:
+      skip:
+        - 74aff4168620ed49dcc67e92b2c2a5b4 # Optional Language Profiles, adds "Not Original"
     custom_formats:
+      # English always outranks other languages, which stay allowed as a fallback.
+      - trash_ids:
+          - 69aa1e159f97d860440b04cd6d590c4f # Language: Not English
+        assign_scores_to:
+          - name: WEB-1080p
+            score: -5000
       - trash_ids:
           - 32b367365729d530ca1c124a0b180c64 # Bad Dual Groups
           - 82d40da2bc6923f41e14394075dd4b03 # No-RlsGroup
@@ -34,9 +45,20 @@ radarr:
       type: movie
     quality_profiles:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
+        language: English
         reset_unmatched_scores:
           enabled: true
+      # Release tiers score 1000-1747. Taking 750 off other languages keeps them
+      # below any English tier release, and 250 still rejects untiered releases.
+      - name: SQP-1 (1080p)
+        language: Any
+        min_format_score: 250
     custom_formats:
+      - trash_ids:
+          - 0dc8aec3bd1c47cd6c40c46ecd27e846 # Language: Not English
+        assign_scores_to:
+          - name: SQP-1 (1080p)
+            score: -750
       - trash_ids:
           - 957d0f44b592285f26449575e8b1167e # Special Edition
           - b6832f586342ef70d9c128d40c07b872 # Bad Dual Groups
