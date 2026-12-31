@@ -11,11 +11,10 @@ This is a Kubernetes GitOps repository for a personal homelab cluster managed wi
 - **Operating System**: Talos Linux (minimal, immutable Kubernetes OS)
 - **GitOps**: FluxCD with Flux Operator for declarative cluster management
 - **Container Runtime**: containerd
-- **Networking**: Cilium CNI (kube-proxy replacement, L2 LoadBalancer IPAM) with Envoy Gateway and kgateway for Gateway API
+- **Networking**: Cilium CNI (kube-proxy replacement, L2 LoadBalancer IPAM) with Envoy Gateway for Gateway API
 - **Storage**: Rook-Ceph for container-attached storage
-- **Monitoring**: Prometheus, Grafana, Loki, Jaeger, Thanos for observability
-- **Security**: Kyverno, OPA Gatekeeper for policy management, Crowdsec
-- **Chaos Engineering**: Litmus for chaos testing
+- **Monitoring**: Prometheus, Alertmanager and Grafana (no log or trace storage)
+- **Security**: kguardian for runtime visibility and network policies, Pod Security Admission labels, Dex and oauth2-proxy for login
 
 ## Directory Structure
 
@@ -127,9 +126,8 @@ Each application follows this structure:
 3. **System categories**: Apps organized into logical systems:
    - `kube-system`: Core Kubernetes (Cilium, metrics-server, reflector)
    - `network-system`: Networking (cert-manager, external-dns, oauth2-proxy, dex)
-   - `observability`: Monitoring (Prometheus, Grafana, Loki, Jaeger, Thanos)
-   - `security-system`: Security (Kyverno, Falco, Gatekeeper, Crowdsec)
-   - `istio-system` & `istio-ingress`: Service mesh
+   - `observability`: Monitoring (Prometheus, Alertmanager, Grafana, blackbox-exporter, UnPoller)
+   - `kguardian`: Runtime visibility and network policies
    - `home-system`: Home automation & media
    - `rook-ceph`: Storage
 
@@ -158,8 +156,7 @@ upgrade:
 ### Security Practices
 - **Encryption**: SOPS with age; GCP KMS protects the stored copy of the age key
 - **Never commit unencrypted secrets**: All secrets use `.enc.yaml` suffix
-- **Policy enforcement**: Kyverno & OPA Gatekeeper
-- **Runtime security**: Falco & Tetragon
+- **Runtime visibility and network policies**: kguardian
 - **Pod security labels**: Applied to all namespaces
 - **Immutable OS**: Talos Linux minimal attack surface
 
@@ -242,8 +239,6 @@ dependsOn:
 - **Cloudflare**: DNS management and CDN services
 - **Google Cloud Platform**:
   - GCP KMS for SOPS encryption
-  - Google Cloud Storage for Thanos long-term metrics storage
-  - Google Cloud Storage for Velero backups
   - OAuth for authentication
 - **GitHub**: Source control, authentication, and OCI registry for Helm charts
 - **SOPS/age**: Secret encryption (requires the age key)

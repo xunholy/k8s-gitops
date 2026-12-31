@@ -32,6 +32,7 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       COSIGN_EXPERIMENTAL: "true"
       COSIGN_YES: "true"

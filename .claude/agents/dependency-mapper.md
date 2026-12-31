@@ -55,17 +55,12 @@ Resources at the same level can reconcile in parallel.
 
 ```
 cert-manager (network-system)
-└── Ingress Controllers
-    └── Applications with Ingress
+└── Envoy Gateway
+    └── Applications with an HTTPRoute
 
 kube-prometheus-stack CRDs (observability)
 └── kube-prometheus-stack Operator
     └── ServiceMonitor/PodMonitor resources
-
-Istio Base (istio-system)
-└── Istio Istiod
-    └── Istio Gateway
-        └── VirtualServices/DestinationRules
 ```
 
 ### Storage Dependencies
@@ -77,32 +72,15 @@ Rook-Ceph Operator (rook-ceph)
         └── Applications with PVCs
 ```
 
-### Common Patterns by System
+### Current Dependencies
 
-**Network System:**
-- cert-manager (no deps)
-- external-dns (depends on cert-manager)
-- ingress-nginx (depends on cert-manager)
-- oauth2-proxy (depends on cert-manager, ingress-nginx)
+Read them from the repository rather than from memory:
 
-**Observability:**
-- prometheus-operator-crds (no deps)
-- kube-prometheus-stack (depends on CRDs)
-- grafana (depends on prometheus)
-- loki (no deps, independent)
-- thanos (depends on prometheus)
+```bash
+git grep -A8 'dependsOn:' -- 'kubernetes/apps/base/**/ks.yaml'
+```
 
-**Security System:**
-- kyverno-crds (no deps)
-- kyverno (depends on CRDs)
-- gatekeeper (no deps)
-- falco (no deps)
-
-**Istio:**
-- istio-base (no deps)
-- istio-istiod (depends on istio-base)
-- istio-gateway (depends on istio-istiod)
-- kiali (depends on istio-istiod, prometheus)
+Apps with a persistent volume usually depend on `onepassword`, `rook-ceph-cluster` and `volsync`.
 
 ## Dependency Validation Rules
 
@@ -160,10 +138,10 @@ dependsOn:
 
 ⚠️ **Over-specification:**
 ```yaml
-# Grafana doesn't need to depend on Loki
+# Grafana doesn't need to depend on UnPoller
 # They can reconcile independently
 dependsOn:
-  - name: loki  # Unnecessary
+  - name: unpoller  # Unnecessary
 ```
 
 ## Analysis Commands
@@ -202,26 +180,21 @@ DEPENDENCY TREE: [namespace/system]
 Level 0 (No dependencies - can reconcile immediately):
   - cert-manager (network-system)
   - prometheus-operator-crds (observability)
-  - istio-base (istio-system)
 
 Level 1 (Depends on Level 0):
   - kube-prometheus-stack (observability)
     → depends on: prometheus-operator-crds
-  - istio-istiod (istio-system)
-    → depends on: istio-base
   - external-dns (network-system)
     → depends on: cert-manager
 
 Level 2 (Depends on Level 1 or below):
   - prometheus (observability)
     → depends on: kube-prometheus-stack
-  - istio-gateway (istio-ingress)
-    → depends on: istio-istiod
 
 RECONCILIATION ORDER:
-1. [Parallel] cert-manager, prometheus-operator-crds, istio-base
-2. [Parallel] kube-prometheus-stack, istio-istiod, external-dns
-3. [Parallel] prometheus, istio-gateway
+1. [Parallel] cert-manager, prometheus-operator-crds
+2. [Parallel] kube-prometheus-stack, external-dns
+3. prometheus
 
 VALIDATION RESULTS:
 ✓ No circular dependencies detected
@@ -234,7 +207,7 @@ RECOMMENDATIONS:
 2. [Another recommendation]
 
 CRITICAL PATH:
-istio-base → istio-istiod → istio-gateway (longest chain: 3 levels)
+prometheus-operator-crds → kube-prometheus-stack → prometheus (longest chain: 3 levels)
 ```
 
 ## Optimization Recommendations
@@ -244,17 +217,17 @@ istio-base → istio-istiod → istio-gateway (longest chain: 3 levels)
 If two resources can reconcile independently, don't create a dependency:
 
 ```yaml
-# Bad: Grafana and Loki are independent
+# Bad: Grafana and UnPoller are independent
 grafana:
   dependsOn:
-    - name: loki
+    - name: unpoller
 
 # Good: Let them reconcile in parallel
 grafana:
   dependsOn:
     - name: kube-prometheus-stack  # Only if Grafana needs Prometheus datasource
 
-loki:
+unpoller:
   dependsOn: []  # No dependencies
 ```
 
@@ -266,8 +239,8 @@ Group independent resources to reconcile simultaneously:
 # All these can start in parallel if they share dependencies
 - prometheus
 - grafana
-- loki
-- jaeger
+- unpoller
+- blackbox-exporter
 # All depend on cert-manager, can reconcile together after cert-manager is ready
 ```
 

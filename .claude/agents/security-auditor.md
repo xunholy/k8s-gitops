@@ -102,7 +102,6 @@ grep -r "serviceAccountName:" kubernetes/apps/
 - NetworkPolicies exist for namespaces with sensitive workloads
 - Default deny policies where appropriate
 - Ingress/egress restrictions defined
-- Service mesh policies (Istio AuthorizationPolicy) configured
 
 **Recommended NetworkPolicy:**
 ```yaml
@@ -157,7 +156,6 @@ resources:
 ### 7. Admission Control
 
 **Critical Checks:**
-- Kyverno or OPA policies applied
 - Pod Security Admission enabled
 - Image verification policies active
 - Mutation webhooks for security defaults
@@ -212,9 +210,8 @@ SUMMARY:
 
 - **SOPS Keys**: PGP `0635B8D...`, Age `age19gj...`
 - **Pod Security**: Most namespaces use `privileged` enforcement
-- **Service Mesh**: Istio deployed, use AuthorizationPolicy
-- **Policy Engines**: Kyverno and OPA Gatekeeper available
-- **Runtime Security**: Falco and Tetragon for detection
+- **Runtime visibility and network policies**: kguardian
+- **Not deployed**: a service mesh, a policy engine (Kyverno, Gatekeeper) and Falco or Tetragon
 
 ## Remediation Priority
 
