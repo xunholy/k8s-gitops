@@ -46,8 +46,8 @@ broker:
     selfApproval: true
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2332
-    sha: "sha256:bea4ba89037b92b08c6dca00171b67ed14ded9742e7dc97784471502c5e0ae7f"
+    tag: pr-2334
+    sha: "sha256:b1df57c94bb366f58e15d092f8d2062b90bd07f19fad16093e65a77feed43f8f"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
@@ -96,8 +96,8 @@ syscalls:
 frontend:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2332
-    sha: "sha256:1675e4e94491d7366dedf8625fbac118203b20f0e0dc1600a4d4fb7f2655a645"
+    tag: pr-2334
+    sha: "sha256:d2995f9157b44bb8d9fad03fc0f1c88d0980646c4589928e247462601900c4ff"
   # The chart's own SSO is off: securitypolicy.yaml does it. This is the header
   # it sets, for the names in the access log.
   sso:
@@ -135,8 +135,8 @@ ai:
 llmBridge:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2328
-    sha: "sha256:866d8789f5f1645f51e49ecc935350b53398190c6f8eaf98dde6c17f81f49705"
+    tag: pr-2333
+    sha: "sha256:507791a08033fa43829f815144dfb940c47942a5e9c245f935ccaa69d15de4a5"
   enabled: true
   secrets:
     # OpenAI DISABLED 2026-07-29: its billing quota is exhausted, and llm-bridge
