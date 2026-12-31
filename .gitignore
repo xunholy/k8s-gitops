@@ -75,3 +75,10 @@ talosconfig
 *.pub
 *.key
 *.pem
+
+# Ignore personal mise overrides
+mise.local.toml
+mise.local.lock
+
+# Helm plugins installed by `mise run fluxcd:setup`
+.mise/helm-plugins/

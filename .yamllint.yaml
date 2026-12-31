@@ -6,7 +6,6 @@ ignore: |
   **/kubernetes/clusters/**
   talos/
   .github/workflows/
-  .taskfiles/
 
 extends: default
 rules:

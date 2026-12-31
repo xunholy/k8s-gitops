@@ -319,7 +319,7 @@ Agents are guidance tools, not autonomous actors:
 
 - **Repository Guide**: See [/CLAUDE.md](../../CLAUDE.md)
 - **Documentation**: See [/docs](../../docs/)
-- **Task Automation**: See [/.taskfiles](../../.taskfiles/)
+- **Task Automation**: See [/mise.toml](../../mise.toml)
 - **FluxCD Docs**: https://fluxcd.io
 
 ## Contributing
