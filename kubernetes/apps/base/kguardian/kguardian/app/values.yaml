@@ -8,8 +8,8 @@
 controller:
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2312
-    sha: "sha256:28669b7d42e7c6d4562e267ff76b978c8e2e202334fc8afffa5b00973e364f7b"
+    tag: pr-2314
+    sha: "sha256:bdae9a8fa01ed9b9c42c4016896e40a7544b56ed78c9a11db8c8728770b37b9a"
   # How the kubelets and the control plane are configured, for the compliance
   # report.
   nodeChecks:
@@ -46,8 +46,8 @@ broker:
     selfApproval: true
   # TRIAL pin, remove with the next chart release.
   image:
-    tag: pr-2312
-    sha: "sha256:2a0e340f9ae026fbbd354927c11251d94fea7629b4dfc585c205b23f1f704348"
+    tag: pr-2313
+    sha: "sha256:ba6e025e093d72f76e477ca7fd2cb848992f5a382736e1d594837bcb4492d12e"
   # #1533: scoped per-component tokens (required by supplychain). The Secret
   # kguardian-broker-auth (keys read/ingest/supplychain/admin) is created
   # out-of-band like kguardian-secrets and is never committed here.
