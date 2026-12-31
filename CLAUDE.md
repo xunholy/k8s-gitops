@@ -48,37 +48,34 @@ This is a Kubernetes GitOps repository for a personal homelab cluster managed wi
 ├── terraform/                        # Infrastructure as Code
 │   ├── cloudflare/                   # Cloudflare DNS/CDN configuration
 │   └── gcp/                          # GCP KMS, Thanos storage, Velero backups
-├── .taskfiles/                       # Task automation definitions
+├── mise.toml                         # Pinned CLI versions and tasks
 └── docs/                             # Documentation
 ```
 
 ## Common Commands
 
-### Task Management (Primary Build System)
-The repository uses [Task](https://taskfile.dev) for automation. All commands should be run via `task`:
+### Tools and tasks
+[mise](https://mise.jdx.dev) pins the CLI versions (`mise.toml`, `mise.lock`) and runs the tasks. Run `mise trust && mise install` once after cloning. `mise run` always uses the pinned tools; other commands do too once mise is activated in the shell, or through `mise exec -- <command>`.
 
 ```bash
 # FluxCD Operations
-task fluxcd:bootstrap       # Install cluster secrets, then Flux Operator via Helmfile
-task fluxcd:secrets         # Install cluster secrets only (SOPS decrypt + apply)
-task fluxcd:diff            # Preview FluxCD operator changes
+mise run fluxcd:bootstrap   # Install cluster secrets, then Flux Operator via Helmfile
+mise run fluxcd:secrets     # Install cluster secrets only (SOPS decrypt + apply)
+mise run fluxcd:diff        # Preview FluxCD operator changes
 
 # Talos Operations
-task talos:config           # Decrypt and load talosconfig to ~/.talos/config
-task talos:renew            # Issue a new one-year talosconfig into git
+mise run talos:config       # Decrypt and load talosconfig to ~/.talos/config
+mise run talos:renew        # Issue a new one-year talosconfig into git
 
 # Core Operations
-task core:lint              # Run yamllint
+mise run lint               # Run yamllint
 
 # View available tasks
-task --list
+mise tasks
 ```
 
 **Important Variables:**
-- `CLUSTER`: cluster-00 (default cluster ID)
-- `GITHUB_USER`: xunholy
-- `GITHUB_REPO`: k8s-gitops
-- `GITHUB_BRANCH`: main
+- `CLUSTER_ID`: cluster to act on (default `cluster-00`)
 
 ### Pre-commit Hooks
 The repository uses pre-commit for code quality:
@@ -251,7 +248,7 @@ dependsOn:
   - OAuth for authentication
 - **GitHub**: Source control, authentication, and OCI registry for Helm charts
 - **SOPS/age**: Secret encryption (requires the age key)
-- **Task**: Task runner (must be installed locally)
+- **mise**: Tool versions and task runner (must be installed locally)
 - **Helmfile**: Used for bootstrap process
 - **Let's Encrypt**: Certificate generation for secure communication
 - **NextDNS**: Malware protection and ad-blocking

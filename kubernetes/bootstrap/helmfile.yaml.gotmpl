@@ -3,7 +3,7 @@
 
 # Chart and version values are read from the in-cluster manifests so a Renovate
 # bump (which only edits the source-of-truth helmrelease.yaml / ocirepository.yaml)
-# stays in sync with what `task flux:bootstrap` actually installs.
+# stays in sync with what `mise run fluxcd:bootstrap` actually installs.
 {{- $rootDir := requiredEnv "ROOT_DIR" }}
 {{- $clusterId := requiredEnv "CLUSTER_ID" }}
 {{- $fluxOperator := readFile (printf "%s/kubernetes/clusters/%s/flux-system/flux-operator/app/helmrelease.yaml" $rootDir $clusterId) | fromYaml }}

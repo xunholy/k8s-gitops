@@ -32,8 +32,8 @@ chmod 600 ~/.config/sops/age/keys.txt
 This works even after the old login has expired, because it is issued from the CA in git:
 
 ```bash
-task talos:renew     # writes a new talosconfig.enc.age.yaml; commit it
-task talos:config    # replaces ~/.talos/config
+mise run talos:renew     # writes a new talosconfig.enc.age.yaml; commit it
+mise run talos:config    # replaces ~/.talos/config
 talosctl -n 192.168.50.101 kubeconfig --force   # the admin kubeconfig also lasts a year
 ```
 
@@ -60,7 +60,7 @@ the addresses in the table; they come from DHCP reservations on the router.
 1. Boot each node from the Talos ISO (see below) and apply the config:
 
    ```bash
-   task talos:config
+   mise run talos:config
    sops -d talos/generated/controlplane.enc.age.yaml > /dev/shm/controlplane.yaml
    for ip in 192.168.50.101 192.168.50.102 192.168.50.103; do
      talosctl apply-config --insecure --nodes "$ip" --file /dev/shm/controlplane.yaml
@@ -81,7 +81,7 @@ the addresses in the table; they come from DHCP reservations on the router.
 3. For an empty cluster, install Flux. It then installs everything else:
 
    ```bash
-   task fluxcd:bootstrap
+   mise run fluxcd:bootstrap
    ```
 
    Flux starts without its Ceph volume and gets it once Ceph is running.
@@ -91,12 +91,10 @@ lost, application data comes back from the VolSync backups on the NAS.
 
 ## Upgrade Talos and Kubernetes
 
-Download the latest Talos binary by substituting the version in the download URL:
+Set the new `talosctl` version in `mise.toml` (and `kubectl` for a Kubernetes upgrade), then:
 
 ```bash
-curl -L https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64 -o talosctl
-sudo mv talosctl /usr/local/bin/talosctl
-sudo chmod +x /usr/local/bin/talosctl
+mise install && mise lock
 ```
 
 Verify the local client is updated:
