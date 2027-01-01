@@ -29,5 +29,5 @@ spec:
     # outside access, attack paths and DNS names, now out of preview. Image
     # versions follow the chart defaults again (the trial pr pins are dropped in
     # values.yaml); only postgres stays pinned.
-    tag: 1.30.0
+    tag: 1.30.1
   url: oci://ghcr.io/kguardian-dev/charts/kguardian
